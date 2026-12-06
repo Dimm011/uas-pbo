@@ -1,0 +1,176 @@
+##### SIMULASI SMART FOOD INVENTORY #####
+
+=== DASHBOARD  |  Tanggal sistem: 2026-12-02 ===
+Nilai stok (harga pokok): Rp 9.147.000
+  Segar                    : 550 unit
+  Mendekati kedaluwarsa    : 90 unit
+  Kritis                   : 190 unit
+  Kedaluwarsa              : 20 unit
+Strategi diskon aktif   : Diskon Dinamis Standar
+Peringatan (8):
+  ! SUHU ABNORMAL: CH-02 8.0 C (ideal 0 s/d 5 C)
+  ! SUHU ABNORMAL: FZ-02 -8.0 C (ideal -25 s/d -15 C)
+  ! KEDALUWARSA: Yogurt Cup (B-Y0) qty 12 -> segera dibuang
+  ! KRITIS: Dada Ayam Fillet 1kg (B-A1) sisa efektif 2 hari
+  ! KEDALUWARSA: Roti Tawar (B-R0) qty 8 -> segera dibuang
+  ! KRITIS: Roti Tawar (B-R1) sisa efektif 1 hari
+  ! KRITIS: Es Krim Tub (B-E1) sisa efektif 11 hari
+  ! KRITIS: Biskuit Kaleng (B-D2) sisa efektif 10 hari
+
+=== DAFTAR STOK PER BATCH ===
+B-S1    Susu Segar 1L          Dairy      40  2026-12-05  hari-efektif    3  Mendekati kedaluwarsa  CH-01
+B-S2    Susu Segar 1L          Dairy      60  2026-12-11  hari-efektif    9  Segar                  CH-01
+B-Y0    Yogurt Cup             Dairy      12  2026-12-01  hari-efektif   -4  Kedaluwarsa            CH-02
+B-Y1    Yogurt Cup             Dairy      50  2026-12-08  hari-efektif    3  Mendekati kedaluwarsa  CH-02
+B-U1    Susu UHT Coklat        Dairy     120  2027-04-01  hari-efektif  120  Segar                  RM-01
+B-A1    Dada Ayam Fillet 1kg   Meat       25  2026-12-04  hari-efektif    2  Kritis                 CH-01
+B-M1    Sosis Sapi Matang      Meat       30  2026-12-12  hari-efektif   10  Segar                  CH-01
+B-R0    Roti Tawar             Bakery      8  2026-12-02  hari-efektif    0  Kedaluwarsa            RM-01
+B-R1    Roti Tawar             Bakery     35  2026-12-03  hari-efektif    1  Kritis                 RM-01
+B-R2    Roti Kering Kemasan    Bakery     60  2026-12-22  hari-efektif   20  Segar                  RM-01
+B-N1    Nugget Ayam 500g       Frozen     80  2027-03-02  hari-efektif   90  Segar                  FZ-01
+B-E1    Es Krim Tub            Frozen     40  2026-12-27  hari-efektif   11  Kritis                 FZ-02
+B-D1    Mie Instan (dus)       DryGoods  200  2027-06-20  hari-efektif  200  Segar                  RM-01
+B-D2    Biskuit Kaleng         DryGoods   90  2026-12-12  hari-efektif   10  Kritis                 RM-01
+
+Unit penyimpanan:
+  CH-01  Chiller       3.0 C  OK
+  CH-02  Chiller       8.0 C  ABNORMAL
+  FZ-01  Freezer     -20.0 C  OK
+  FZ-02  Freezer      -8.0 C  ABNORMAL
+  RM-01  Suhu ruang   27.0 C  OK
+
+=== PRIORITAS PENJUALAN (skor tertinggi dijual lebih dulu) ===
+No  Batch   Produk                  Qty      Skor Level  
+1   B-R1    Roti Tawar               35     70.50 TINGGI 
+2   B-A1    Dada Ayam Fillet 1kg     25     48.75 TINGGI 
+3   B-Y1    Yogurt Cup               50     31.25 SEDANG 
+4   B-S1    Susu Segar 1L            40     30.00 SEDANG 
+5   B-M1    Sosis Sapi Matang        30     13.59 RENDAH 
+6   B-S2    Susu Segar 1L            60     13.00 RENDAH 
+7   B-R2    Roti Kering Kemasan      60      7.43 RENDAH 
+8   B-E1    Es Krim Tub              40      5.00 RENDAH 
+9   B-D2    Biskuit Kaleng           90      3.95 RENDAH 
+10  B-N1    Nugget Ayam 500g         80      0.77 RENDAH 
+11  B-U1    Susu UHT Coklat         120      0.62 RENDAH 
+12  B-D1    Mie Instan (dus)        200      0.22 RENDAH 
+
+=== HARGA DISKON DINAMIS  [Diskon Dinamis Standar] ===
+Batch   Produk                 Status                 Harga dasar    Diskon  Harga kini
+B-S1    Susu Segar 1L          Mendekati kedaluwarsa    Rp 18.000     32.2%   Rp 12.200
+B-S2    Susu Segar 1L          Segar                    Rp 18.000      0.0%   Rp 18.000
+B-Y0    Yogurt Cup             Kedaluwarsa               Rp 8.000         - TIDAK DIJUAL
+B-Y1    Yogurt Cup             Mendekati kedaluwarsa     Rp 8.000     32.5%    Rp 5.400
+B-U1    Susu UHT Coklat        Segar                     Rp 6.500      0.0%    Rp 6.500
+B-A1    Dada Ayam Fillet 1kg   Kritis                   Rp 52.000     36.0%   Rp 33.300
+B-M1    Sosis Sapi Matang      Segar                    Rp 30.000      0.0%   Rp 30.000
+B-R0    Roti Tawar             Kedaluwarsa              Rp 14.000         - TIDAK DIJUAL
+B-R1    Roti Tawar             Kritis                   Rp 14.000     54.3%    Rp 6.400
+B-R2    Roti Kering Kemasan    Segar                    Rp 11.000      0.0%   Rp 11.000
+B-N1    Nugget Ayam 500g       Segar                    Rp 35.000      0.0%   Rp 35.000
+B-E1    Es Krim Tub            Kritis                   Rp 42.000     25.0%   Rp 31.500
+B-D1    Mie Instan (dus)       Segar                     Rp 3.500      0.0%    Rp 3.500
+B-D2    Biskuit Kaleng         Kritis                   Rp 11.000     25.5%    Rp 8.200
+
+=== REKOMENDASI PENGADAAN ULANG ===
+SKU      Produk                 Pemasok             Pesan  Urgensi        
+BAK-001  Roti Tawar             Toko Roti Sari         25   TINGGI
+         alasan: stok terpakai 12 <= titik pesan 36.2 (permintaan 12.1/hari, lead time 1 hari)
+DAI-002  Yogurt Cup             PT Susu Segar          37   SEDANG
+         alasan: stok terpakai 18 <= titik pesan 24.3 (permintaan 6.1/hari, lead time 2 hari)
+MEA-001  Dada Ayam Fillet 1kg   CV Daging Prima        25   SEDANG
+         alasan: stok terpakai 16 <= titik pesan 24.2 (permintaan 8.1/hari, lead time 1 hari)
+
+=== LAPORAN POTENSI KERUGIAN ===
+Batch   Produk                   Qty Jenis          Rugi penuh   Rugi (diskon)
+B-Y0    Yogurt Cup                12 KEDALUWARSA     Rp 60.000       Rp 60.000
+B-Y1    Yogurt Cup                32 BERISIKO       Rp 160.000       Rp 32.000
+B-A1    Dada Ayam Fillet 1kg       9 BERISIKO       Rp 342.000      Rp 108.000
+B-R0    Roti Tawar                 8 KEDALUWARSA     Rp 72.000       Rp 72.000
+B-R1    Roti Tawar                23 BERISIKO       Rp 207.000       Rp 78.200
+B-E1    Es Krim Tub                7 BERISIKO       Rp 210.000        Rp 4.200
+B-D2    Biskuit Kaleng            30 BERISIKO       Rp 240.000        Rp 9.000
+--------------------------------------------------------------------------------
+Kerugian kedaluwarsa              : Rp 132.000
+Kerugian berisiko (proyeksi)      : Rp 1.159.000
+TOTAL POTENSI KERUGIAN            : Rp 1.291.000
+Estimasi rugi jika diskon salvage : Rp 363.400
+Potensi penghematan               : Rp 927.600
+
+>>> Transaksi: jual 30 Susu Segar (FEFO lintas batch)
+
+=== STRUK TRX-0001 (2026-12-02) ===
+  B-S1    Susu Segar 1L           30 x   Rp 12.200 (diskon 32.2%) =   Rp 366.000
+  TOTAL          : Rp 366.000
+  Hemat (diskon) : Rp 174.000
+>>> Transaksi: jual 500 Roti Tawar (harus gagal)
+[DITOLAK] Stok 'BAK-001' tidak mencukupi. Diminta: 500, tersedia (layak jual): 35
+>>> Transaksi: jual batch kedaluwarsa B-Y0 (harus gagal)
+[DITOLAK] Batch B-Y0 tidak boleh dijual: kedaluwarsa (tanggal 2026-12-01) atau umur efektifnya habis akibat kondisi penyimpanan.
+
+>>> Ganti strategi diskon -> Agresif
+
+=== HARGA DISKON DINAMIS  [Diskon Agresif (cuci gudang)] ===
+Batch   Produk                 Status                 Harga dasar    Diskon  Harga kini
+B-S1    Susu Segar 1L          Mendekati kedaluwarsa    Rp 18.000     40.6%   Rp 10.700
+B-S2    Susu Segar 1L          Segar                    Rp 18.000      0.0%   Rp 18.000
+B-Y0    Yogurt Cup             Kedaluwarsa               Rp 8.000         - TIDAK DIJUAL
+B-Y1    Yogurt Cup             Mendekati kedaluwarsa     Rp 8.000     40.0%    Rp 4.800
+B-U1    Susu UHT Coklat        Segar                     Rp 6.500      0.0%    Rp 6.500
+B-A1    Dada Ayam Fillet 1kg   Kritis                   Rp 52.000     45.0%   Rp 28.600
+B-M1    Sosis Sapi Matang      Segar                    Rp 30.000      0.0%   Rp 30.000
+B-R0    Roti Tawar             Kedaluwarsa              Rp 14.000         - TIDAK DIJUAL
+B-R1    Roti Tawar             Kritis                   Rp 14.000     61.4%    Rp 5.400
+B-R2    Roti Kering Kemasan    Segar                    Rp 11.000      0.0%   Rp 11.000
+B-N1    Nugget Ayam 500g       Segar                    Rp 35.000      0.0%   Rp 35.000
+B-E1    Es Krim Tub            Kritis                   Rp 42.000     31.2%   Rp 28.900
+B-D1    Mie Instan (dus)       Segar                     Rp 3.500      0.0%    Rp 3.500
+B-D2    Biskuit Kaleng         Kritis                   Rp 11.000     31.8%    Rp 7.500
+
+>>> Simulasi: 2 hari berlalu
+
+=== DASHBOARD  |  Tanggal sistem: 2026-12-04 ===
+Nilai stok (harga pokok): Rp 8.727.000
+  Segar                    : 550 unit
+  Mendekati kedaluwarsa    : 0 unit
+  Kritis                   : 190 unit
+  Kedaluwarsa              : 80 unit
+Strategi diskon aktif   : Diskon Dinamis Standar
+Peringatan (10):
+  ! SUHU ABNORMAL: CH-02 8.0 C (ideal 0 s/d 5 C)
+  ! SUHU ABNORMAL: FZ-02 -8.0 C (ideal -25 s/d -15 C)
+  ! KRITIS: Susu Segar 1L (B-S1) sisa efektif 1 hari
+  ! KEDALUWARSA: Yogurt Cup (B-Y0) qty 12 -> segera dibuang
+  ! KRITIS: Yogurt Cup (B-Y1) sisa efektif 1 hari
+  ! KEDALUWARSA: Dada Ayam Fillet 1kg (B-A1) qty 25 -> segera dibuang
+  ! KEDALUWARSA: Roti Tawar (B-R0) qty 8 -> segera dibuang
+  ! KEDALUWARSA: Roti Tawar (B-R1) qty 35 -> segera dibuang
+  ! KRITIS: Es Krim Tub (B-E1) sisa efektif 9 hari
+  ! KRITIS: Biskuit Kaleng (B-D2) sisa efektif 8 hari
+
+=== LAPORAN POTENSI KERUGIAN ===
+Batch   Produk                   Qty Jenis          Rugi penuh   Rugi (diskon)
+B-Y0    Yogurt Cup                12 KEDALUWARSA     Rp 60.000       Rp 60.000
+B-Y1    Yogurt Cup                45 BERISIKO       Rp 225.000       Rp 45.000
+B-A1    Dada Ayam Fillet 1kg      25 KEDALUWARSA    Rp 950.000      Rp 950.000
+B-R0    Roti Tawar                 8 KEDALUWARSA     Rp 72.000       Rp 72.000
+B-R1    Roti Tawar                35 KEDALUWARSA    Rp 315.000      Rp 315.000
+B-E1    Es Krim Tub               17 BERISIKO       Rp 510.000       Rp 10.200
+B-D2    Biskuit Kaleng            49 BERISIKO       Rp 392.000       Rp 14.700
+--------------------------------------------------------------------------------
+Kerugian kedaluwarsa              : Rp 1.397.000
+Kerugian berisiko (proyeksi)      : Rp 1.127.000
+TOTAL POTENSI KERUGIAN            : Rp 2.524.000
+Estimasi rugi jika diskon salvage : Rp 1.466.900
+Potensi penghematan               : Rp 1.057.100
+
+>>> Buang stok kedaluwarsa: kerugian riil = Rp 1.397.000
+
+=== REKOMENDASI PENGADAAN ULANG ===
+SKU      Produk                 Pemasok             Pesan  Urgensi        
+BAK-001  Roti Tawar             Toko Roti Sari         31   TINGGI
+         alasan: stok terpakai 0 <= titik pesan 30.9 (permintaan 10.3/hari, lead time 1 hari)
+DAI-002  Yogurt Cup             PT Susu Segar          42   TINGGI
+         alasan: stok terpakai 5 <= titik pesan 20.6 (permintaan 5.1/hari, lead time 2 hari)
+MEA-001  Dada Ayam Fillet 1kg   CV Daging Prima        35   TINGGI
+         alasan: stok terpakai 0 <= titik pesan 20.6 (permintaan 6.9/hari, lead time 1 hari)
