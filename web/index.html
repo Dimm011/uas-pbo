@@ -1,0 +1,1781 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SmartFoodInventory — Organic Fresh OOD Store (Java Web)</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Poppins', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      background-color: #FFFFFF;
+      color: #2D3436;
+    }
+    .leaf-green { background-color: #66B032; }
+    .leaf-green-hover:hover { background-color: #589B29; }
+    .text-leaf-green { color: #66B032; }
+    .border-leaf-green { border-color: #66B032; }
+    .forest-green { background-color: #4E7D28; }
+
+    /* Decorative section divider — 🌿 — */
+    .ornament-line {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+    }
+    .ornament-line::before,
+    .ornament-line::after {
+      content: '';
+      width: 34px;
+      height: 2px;
+      background-color: #66B032;
+      border-radius: 2px;
+    }
+
+    /* Dashed connector behind filter tabs */
+    .filter-track {
+      position: relative;
+    }
+    .filter-track::before {
+      content: '';
+      position: absolute;
+      top: 50%;
+      left: 8%;
+      right: 8%;
+      border-top: 1.5px dashed #D5DFD0;
+      z-index: 0;
+    }
+
+    .product-card {
+      background: #FFFFFF;
+      border: 1px solid #EEF2EC;
+      transition: all 0.25s ease;
+    }
+    .product-card:hover {
+      border-color: #66B032;
+      transform: translateY(-4px);
+      box-shadow: 0 14px 28px -8px rgba(102, 176, 50, 0.16);
+    }
+
+    /* Custom subtle scrollbar */
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: #F9FBF9; }
+    ::-webkit-scrollbar-thumb { background: #C8D6C3; border-radius: 9999px; }
+
+    /* Print receipt styling */
+    @media print {
+      body * { visibility: hidden !important; }
+      #printReceiptArea, #printReceiptArea * { visibility: visible !important; }
+      #printReceiptArea {
+        position: fixed !important;
+        left: 0; top: 0; width: 100%; padding: 24px;
+        background: #FFFFFF; color: #000000;
+      }
+    }
+  </style>
+</head>
+<body class="overflow-x-hidden antialiased selection:bg-[#66B032]/20 selection:text-[#2D3436]">
+
+  <!-- Floating Exception Toast (smartfood.exception.*) -->
+  <div id="exceptionToast" class="fixed bottom-5 right-5 z-50 hidden max-w-sm bg-white border-l-4 border-rose-500 shadow-2xl rounded-xl p-4 border border-slate-100">
+    <div class="flex items-start gap-3">
+      <div id="toastBadge" class="w-8 h-8 rounded-full bg-rose-50 text-rose-600 flex items-center justify-center shrink-0 font-bold text-xs">!</div>
+      <div>
+        <p id="toastTitle" class="text-xs font-bold text-rose-600">InventoryException</p>
+        <p id="toastMsg" class="text-xs text-[#7F8C8D] mt-0.5 leading-snug"></p>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       1. HERO SECTION WITH ORGANIC CURVED LEAF-GREEN BACKDROP
+  ========================================================== -->
+  <section class="relative bg-white pb-16 lg:pb-20">
+    <!-- Large Organic Curved Green Shape on Right -->
+    <div class="hidden lg:block absolute top-0 right-0 w-[56%] h-[530px] pointer-events-none z-0">
+      <svg viewBox="0 0 800 620" fill="none" preserveAspectRatio="none" class="w-full h-full">
+        <path d="M90,0 L800,0 L800,590 C650,625 540,515 410,475 C255,425 225,315 145,215 C85,140 60,55 90,0 Z" fill="#6CB33F"/>
+      </svg>
+    </div>
+
+    <!-- Top Integrated Navbar -->
+    <header class="relative z-20 max-w-6xl mx-auto px-4 sm:px-6 pt-5 pb-4 flex items-center justify-between gap-4">
+      <!-- Brand Logo (Leaf & Apple SVG) -->
+      <a href="#" class="flex items-center gap-2.5">
+        <div class="w-10 h-10 rounded-full bg-[#F4F9F1] border border-[#DCEBD3] flex items-center justify-center">
+          <svg class="w-6 h-6" viewBox="0 0 36 36" fill="none">
+            <path d="M18 10C18 6 22 4 25 5C25 8 22 11 18 10Z" fill="#66B032"/>
+            <path d="M18 11C13 11 9 14.5 9 20.5C9 26.5 13.5 31 18 31C22.5 31 27 26.5 27 20.5C27 14.5 23 11 18 11Z" fill="#E74C3C"/>
+            <path d="M14 14C12 15.5 11.5 18 12 20" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <div>
+          <span class="block font-bold text-base leading-none text-[#2D3436]">Smart<span class="text-[#66B032]">Food</span></span>
+          <span class="text-[10px] font-medium text-[#7F8C8D] tracking-wide">Java OOD Web App</span>
+        </div>
+      </a>
+
+      <!-- Center Nav Links (White over green area on desktop) -->
+      <nav class="hidden md:flex items-center gap-6 text-xs font-medium lg:text-white text-[#2D3436]">
+        <a href="#overview" class="hover:opacity-80 transition">Home</a>
+        <a href="#products" class="hover:opacity-80 transition">Products</a>
+        <button onclick="openKasirModal()" class="hover:opacity-80 transition">Kasir</button>
+        <button onclick="openStorageModal()" class="hover:opacity-80 transition">Storage</button>
+        <a href="#reports" class="hover:opacity-80 transition">Reports</a>
+        <button onclick="openReceiptHistoryModal()" class="hover:opacity-80 transition">Riwayat</button>
+        <button onclick="openOodModal()" class="hover:opacity-80 transition">OOD Map</button>
+      </nav>
+
+      <!-- Right Action Pill + Mobile Hamburger -->
+      <div class="flex items-center gap-2">
+        <span id="simDateBadge" class="hidden sm:inline-flex items-center gap-1.5 text-[11px] font-semibold px-3 py-1.5 rounded-full bg-[#F4F9F1] lg:bg-white/20 text-[#4E7D28] lg:text-white">
+          <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
+          <span id="simDateText">02 Des 2026</span>
+        </span>
+        <button onclick="openAddModal()" class="bg-white text-[#66B032] border border-[#DCEBD3] lg:border-white hover:bg-[#F9FBF9] text-xs font-semibold px-3.5 sm:px-4 py-2 rounded-full shadow-sm transition">
+          + Tambah Produk
+        </button>
+        <button onclick="toggleMobileNav()" aria-label="Menu" class="md:hidden w-9 h-9 rounded-full bg-[#F4F9F1] border border-[#DCEBD3] text-[#4E7D28] flex items-center justify-center">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/></svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- Mobile Navigation Drawer -->
+    <div id="mobileNavDrawer" class="hidden md:hidden relative z-30 max-w-6xl mx-auto px-4 pb-3">
+      <div class="bg-white border border-[#DCEBD3] rounded-xl p-3 shadow-lg grid grid-cols-3 gap-2 text-xs font-semibold text-[#2D3436]">
+        <a href="#overview" onclick="toggleMobileNav(false)" class="px-3 py-2 rounded-lg bg-[#F9FBF9] text-center">Home</a>
+        <a href="#products" onclick="toggleMobileNav(false)" class="px-3 py-2 rounded-lg bg-[#F9FBF9] text-center">Products</a>
+        <button onclick="toggleMobileNav(false); openKasirModal()" class="px-3 py-2 rounded-lg bg-[#F9FBF9]">Kasir</button>
+        <button onclick="toggleMobileNav(false); openStorageModal()" class="px-3 py-2 rounded-lg bg-[#F9FBF9]">Storage</button>
+        <a href="#reports" onclick="toggleMobileNav(false)" class="px-3 py-2 rounded-lg bg-[#F9FBF9] text-center">Reports</a>
+        <button onclick="toggleMobileNav(false); openReceiptHistoryModal()" class="px-3 py-2 rounded-lg bg-[#F9FBF9]">Riwayat</button>
+        <button onclick="toggleMobileNav(false); openOodModal()" class="col-span-3 px-3 py-2 rounded-lg bg-[#F4F9F1] text-[#4E7D28]">Arsitektur OOD Map</button>
+      </div>
+    </div>
+
+    <!-- Hero Main Content -->
+    <div class="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 pt-6 lg:pt-10 pb-8 grid grid-cols-1 lg:grid-cols-12 items-center gap-8">
+      <!-- Left Text Column -->
+      <div class="lg:col-span-6 space-y-3 text-center lg:text-left">
+        <p class="text-sm sm:text-base font-medium text-[#66B032]">FEFO &amp; Up to 80% Dynamic Discount</p>
+        <h1 class="text-3xl sm:text-4xl lg:text-[42px] font-bold text-[#2D3436] leading-tight">
+          SmartFood<br/>Inventory System
+        </h1>
+        <p class="text-xs sm:text-sm text-[#7F8C8D] max-w-md mx-auto lg:mx-0">
+          Aplikasi Web Java OOD untuk Stok Batch, Suhu Penyimpanan, Prioritas FEFO &amp; Strategi Diskon Pangan
+        </p>
+      </div>
+
+      <!-- Right Illustration & Day Stepper Arrows -->
+      <div class="lg:col-span-6 relative flex flex-col items-center justify-center">
+        <!-- Day Stepper Circular Controls (Reset & +1 Hari) -->
+        <div class="flex items-center gap-2.5 mb-3 lg:mb-0 lg:absolute lg:top-0 lg:right-4 z-20">
+          <button onclick="confirmReset()" title="Reset Simulasi ke Data Awal" class="w-9 h-9 rounded-full bg-[#66B032] lg:bg-white/25 hover:bg-white hover:text-[#66B032] text-white flex items-center justify-center transition shadow-sm">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.3" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/></svg>
+          </button>
+          <button onclick="stepDay(1)" title="Maju +1 Hari Simulasi" class="w-9 h-9 rounded-full bg-[#66B032] lg:bg-white hover:scale-105 text-white lg:text-[#66B032] flex items-center justify-center transition shadow-sm">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+          </button>
+        </div>
+
+        <!-- Crisp Custom SVG Grocer & Fresh Produce Basket -->
+        <svg class="w-64 sm:w-80 h-auto drop-shadow-md" viewBox="0 0 340 290" fill="none">
+          <circle cx="170" cy="150" r="115" fill="#FFFFFF" fill-opacity="0.16"/>
+          <path d="M95 265C95 215 128 190 170 190C212 190 245 215 245 265" fill="#FFFFFF"/>
+          <path d="M125 195H215L223 265H117L125 195Z" fill="#E74C3C"/>
+          <path d="M135 195V175M205 195V175" stroke="#E74C3C" stroke-width="7" stroke-linecap="round"/>
+          <circle cx="170" cy="142" r="32" fill="#FCD5B5"/>
+          <path d="M158 148C162 154 178 154 182 148" stroke="#2D3436" stroke-width="2.5" stroke-linecap="round"/>
+          <circle cx="159" cy="136" r="2.8" fill="#2D3436"/>
+          <circle cx="181" cy="136" r="2.8" fill="#2D3436"/>
+          <path d="M138 116C130 100 144 82 160 86C166 76 184 76 190 86C206 82 220 100 212 116H138Z" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="2"/>
+          <rect x="142" y="112" width="66" height="12" rx="4" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1.5"/>
+          <ellipse cx="170" cy="215" rx="68" ry="18" fill="#66B032"/>
+          <circle cx="142" cy="204" r="16" fill="#E74C3C"/>
+          <circle cx="172" cy="200" r="18" fill="#F39C12"/>
+          <circle cx="200" cy="205" r="15" fill="#27AE60"/>
+          <path d="M128 196C118 182 135 174 146 188" fill="#82CC4E"/>
+          <path d="M210 196C222 182 206 172 194 188" fill="#82CC4E"/>
+          <path d="M112 216C116 248 140 264 170 264C200 264 224 248 228 216H112Z" fill="#CBD5E1"/>
+          <path d="M112 216H228" stroke="#94A3B8" stroke-width="3"/>
+        </svg>
+      </div>
+    </div>
+
+    <!-- Bottom-Left Decorative Fruits & Leaves SVG Cluster -->
+    <div class="hidden sm:block absolute bottom-4 left-0 w-44 pointer-events-none z-10">
+      <svg viewBox="0 0 180 140" fill="none">
+        <path d="M10 120C5 85 32 62 58 76C45 98 30 112 10 120Z" fill="#66B032"/>
+        <path d="M35 128C42 92 75 82 95 102C74 118 55 125 35 128Z" fill="#82CC4E"/>
+        <path d="M48 125A34 34 0 0 1 112 125Z" fill="#E74C3C"/>
+        <path d="M44 125A38 38 0 0 1 116 125" stroke="#4E7D28" stroke-width="4"/>
+        <circle cx="126" cy="116" r="14" fill="#F39C12"/>
+        <circle cx="28" cy="118" r="10" fill="#E74C3C"/>
+      </svg>
+    </div>
+
+    <!-- =========================================================
+         2. OVERLAPPING FLOATING ACTION BAR (3 CLEAN COLUMNS)
+    ========================================================== -->
+    <div class="relative z-20 max-w-4xl mx-auto px-4 sm:px-6 mt-2 lg:-mt-2">
+      <div class="bg-white rounded-xl shadow-[0_12px_35px_rgba(45,52,54,0.09)] border border-slate-100 p-2.5 grid grid-cols-1 md:grid-cols-12 items-center gap-2">
+        <!-- Column 1: Kategori Produk -->
+        <div class="md:col-span-4 px-3 py-1.5 md:border-r border-slate-100">
+          <label class="block text-[10px] font-bold uppercase tracking-wider text-[#7F8C8D]">Kategori Produk</label>
+          <select id="heroCategorySelect" onchange="syncFilterFromHero(this.value)" class="w-full text-xs font-semibold text-[#2D3436] bg-transparent focus:outline-none mt-0.5 cursor-pointer">
+            <option value="ALL">All Subclasses</option>
+            <option value="DairyProduct">DairyProduct</option>
+            <option value="BakeryProduct">BakeryProduct</option>
+            <option value="MeatProduct">MeatProduct</option>
+            <option value="FrozenProduct">FrozenProduct</option>
+            <option value="DryGoodsProduct">DryGoodsProduct</option>
+          </select>
+        </div>
+
+        <!-- Column 2: Discount Strategy -->
+        <div class="md:col-span-4 px-3 py-1.5">
+          <label class="block text-[10px] font-bold uppercase tracking-wider text-[#7F8C8D]">Discount Strategy (Java)</label>
+          <select id="heroStrategySelect" onchange="changeGlobalStrategy(this.value)" class="w-full text-xs font-semibold text-[#2D3436] bg-transparent focus:outline-none mt-0.5 cursor-pointer">
+            <option value="DYNAMIC">DynamicDiscountStrategy</option>
+            <option value="AGGRESSIVE">AggressiveDiscountStrategy</option>
+            <option value="NO_DISCOUNT">NoDiscountStrategy</option>
+          </select>
+        </div>
+
+        <!-- Column 3: +1 Hari Simulasi Button -->
+        <div class="md:col-span-4">
+          <button onclick="stepDay(1)" class="w-full leaf-green leaf-green-hover active:scale-[0.99] text-white text-xs font-semibold py-3.5 px-4 rounded-lg transition shadow-sm">
+            + 1 HARI SIMULASI
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       3. SECTION 2 — INVENTORY OVERVIEW (2-COLUMN LAYOUT)
+  ========================================================== -->
+  <section id="overview" class="py-12 max-w-5xl mx-auto px-4 sm:px-6">
+    <div class="text-center space-y-1.5 mb-10">
+      <h2 class="text-2xl font-bold text-[#2D3436]">Inventory Overview</h2>
+      <div class="ornament-line text-sm">🌿</div>
+      <p class="text-xs text-[#7F8C8D]">Status kesegaran, penalti suhu <span class="font-medium text-[#2D3436]">StorageUnit</span>, dan metrik langsung dari Java <span class="font-medium text-[#2D3436]">InventoryManager</span></p>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-12 items-center gap-8">
+      <!-- Left Column: Title, 3 Compact Metric Pills, Alerts, Buttons -->
+      <div class="md:col-span-6 space-y-4">
+        <h3 class="text-lg font-bold text-[#2D3436] flex items-center justify-between gap-2 flex-wrap">
+          <span class="flex items-center gap-2"><span>SmartFood OOD System</span><span>🌿</span></span>
+          <span id="dbStatusBadge" class="text-[10px] font-semibold px-2.5 py-1 rounded-full bg-[#F4F9F1] text-[#4E7D28] border border-[#DCEBD3]">Memeriksa DB...</span>
+        </h3>
+
+        <!-- 3 Compact Metric Pills -->
+        <div class="grid grid-cols-3 gap-2.5">
+          <div class="bg-[#F9FBF9] border border-[#E5EFE0] rounded-xl p-3">
+            <span class="block text-[10px] font-medium text-[#7F8C8D]">Total Stok</span>
+            <span id="ovTotalStock" class="text-base font-bold text-[#2D3436]">0 unit</span>
+          </div>
+          <div class="bg-[#F9FBF9] border border-[#E5EFE0] rounded-xl p-3">
+            <span class="block text-[10px] font-medium text-[#7F8C8D]">Mendekati / Kritis</span>
+            <span id="ovNearExpiry" class="text-base font-bold text-amber-600">0 batch</span>
+          </div>
+          <div class="bg-[#F9FBF9] border border-[#E5EFE0] rounded-xl p-3">
+            <span class="block text-[10px] font-medium text-[#7F8C8D]">Net Revenue</span>
+            <span id="ovRevenue" class="text-sm font-bold text-[#66B032]">Rp 0</span>
+          </div>
+        </div>
+
+        <!-- Live Alerts Box from manager.alerts() -->
+        <div id="alertsBox" class="bg-amber-50/70 border border-amber-200/80 rounded-xl p-3 text-[11px] space-y-1 max-h-28 overflow-y-auto">
+          <p class="font-semibold text-amber-800">Memuat peringatan sistem...</p>
+        </div>
+
+        <!-- Action Buttons -->
+        <div class="flex flex-wrap items-center gap-2.5 pt-1">
+          <button onclick="openKasirModal()" class="leaf-green leaf-green-hover text-white text-xs font-semibold px-4 py-2.5 rounded-md transition inline-flex items-center gap-2">
+            <span>BUKA KASIR</span>
+            <span>&rarr;</span>
+          </button>
+          <button onclick="openStorageModal()" class="bg-[#F4F9F1] hover:bg-[#E5EFE0] text-[#4E7D28] border border-[#DCEBD3] text-xs font-semibold px-4 py-2.5 rounded-md transition inline-flex items-center gap-1.5">
+            <span>SUHU STORAGE</span>
+          </button>
+          <button onclick="triggerDemoException()" class="bg-white hover:bg-[#F9FBF9] text-[#66B032] border border-[#66B032] text-xs font-semibold px-4 py-2.5 rounded-md transition inline-flex items-center gap-2">
+            <span>UJI EXCEPTION</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Right Column: Custom SVG Illustration (Avocado, Mango, Berries & Leaves) -->
+      <div class="md:col-span-6 flex justify-center">
+        <svg class="w-64 sm:w-72 h-auto" viewBox="0 0 300 220" fill="none">
+          <path d="M75 110C45 80 65 35 115 55C105 85 95 100 75 110Z" fill="#66B032"/>
+          <path d="M210 95C235 55 275 75 245 115C225 110 218 102 210 95Z" fill="#82CC4E"/>
+          <path d="M155 55C150 20 190 15 195 50C178 55 166 56 155 55Z" fill="#4E7D28"/>
+          <ellipse cx="182" cy="108" rx="46" ry="34" transform="rotate(-22 182 108)" fill="#F39C12"/>
+          <ellipse cx="174" cy="100" rx="32" ry="20" transform="rotate(-22 174 100)" fill="#E74C3C" fill-opacity="0.55"/>
+          <ellipse cx="105" cy="128" rx="28" ry="38" transform="rotate(-15 105 128)" fill="#3E6B22"/>
+          <ellipse cx="142" cy="142" rx="26" ry="35" transform="rotate(14 142 142)" fill="#4E7D28"/>
+          <ellipse cx="142" cy="142" rx="21" ry="29" transform="rotate(14 142 142)" fill="#C5E88B"/>
+          <circle cx="140" cy="149" r="11" fill="#795548"/>
+          <circle cx="195" cy="162" r="11" fill="#C0392B"/>
+          <circle cx="213" cy="156" r="10" fill="#E74C3C"/>
+          <circle cx="206" cy="173" r="10" fill="#A93226"/>
+          <circle cx="222" cy="171" r="9" fill="#E74C3C"/>
+        </svg>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       4. SECTION 3 — ALL PRODUCTS (4-COLUMN CLEAN WHITE CARDS)
+  ========================================================== -->
+  <section id="products" class="py-12 max-w-6xl mx-auto px-4 sm:px-6">
+    <div class="text-center space-y-1.5 mb-8">
+      <h2 class="text-2xl font-bold text-[#2D3436]">All Products (Batches)</h2>
+      <div class="ornament-line text-sm">🌿</div>
+      <p class="text-xs text-[#7F8C8D]">Subclass <span class="font-medium text-[#2D3436]">FoodProduct</span> dengan penalti suhu, batas harga 60% pokok &amp; pembulatan Rp100 dari Java</p>
+    </div>
+
+    <!-- Rectangular Filter Tabs Connected by Dashed Line -->
+    <div class="filter-track flex flex-wrap items-center justify-center gap-2.5 sm:gap-3.5 mb-5">
+      <button onclick="setCategoryFilter('ALL')" data-cat="ALL" class="cat-tab relative z-10 leaf-green text-white text-[11px] font-semibold px-4 py-2 rounded-sm border border-[#66B032] transition">ALL</button>
+      <button onclick="setCategoryFilter('DairyProduct')" data-cat="DairyProduct" class="cat-tab relative z-10 bg-white text-[#7F8C8D] hover:border-[#66B032] text-[11px] font-semibold px-4 py-2 rounded-sm border border-slate-200 transition">DAIRY</button>
+      <button onclick="setCategoryFilter('BakeryProduct')" data-cat="BakeryProduct" class="cat-tab relative z-10 bg-white text-[#7F8C8D] hover:border-[#66B032] text-[11px] font-semibold px-4 py-2 rounded-sm border border-slate-200 transition">BAKERY</button>
+      <button onclick="setCategoryFilter('MeatProduct')" data-cat="MeatProduct" class="cat-tab relative z-10 bg-white text-[#7F8C8D] hover:border-[#66B032] text-[11px] font-semibold px-4 py-2 rounded-sm border border-slate-200 transition">MEAT</button>
+      <button onclick="setCategoryFilter('FrozenProduct')" data-cat="FrozenProduct" class="cat-tab relative z-10 bg-white text-[#7F8C8D] hover:border-[#66B032] text-[11px] font-semibold px-4 py-2 rounded-sm border border-slate-200 transition">FROZEN</button>
+      <button onclick="setCategoryFilter('DryGoodsProduct')" data-cat="DryGoodsProduct" class="cat-tab relative z-10 bg-white text-[#7F8C8D] hover:border-[#66B032] text-[11px] font-semibold px-4 py-2 rounded-sm border border-slate-200 transition">DRY GOODS</button>
+    </div>
+
+    <!-- Search & Sort Bar -->
+    <div class="max-w-3xl mx-auto mb-7 flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5 text-xs">
+      <div class="relative flex-1">
+        <svg class="w-4 h-4 text-[#7F8C8D] absolute left-3 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M17 11A6 6 0 1 1 5 11a6 6 0 0 1 12 0z"/></svg>
+        <input id="productSearchInput" type="text" oninput="renderProducts()" placeholder="Cari nama produk, SKU (DAI-001), atau kode batch (B-S1)..." class="w-full bg-[#F9FBF9] border border-[#E5EFE0] rounded-lg pl-9 pr-3 py-2 text-[#2D3436] focus:outline-none focus:border-[#66B032]" />
+      </div>
+      <div class="flex items-center gap-2">
+        <select id="productSortSelect" onchange="renderProducts()" class="bg-[#F9FBF9] border border-[#E5EFE0] rounded-lg px-3 py-2 font-medium text-[#2D3436] focus:outline-none focus:border-[#66B032]">
+          <option value="DEFAULT">Urutan Default</option>
+          <option value="EXPIRY_ASC">Kedaluwarsa Terdekat (FEFO)</option>
+          <option value="PRIORITY_DESC">Skor Prioritas Tertinggi</option>
+          <option value="STOCK_ASC">Stok Terendah</option>
+          <option value="PRICE_ASC">Harga Termurah</option>
+        </select>
+        <span id="productsCountLabel" class="text-[11px] font-semibold text-[#7F8C8D] whitespace-nowrap px-2">0 batch</span>
+        <button onclick="openAddModal()" class="leaf-green leaf-green-hover text-white font-semibold px-3.5 py-2 rounded-lg whitespace-nowrap transition">+ Tambah Produk</button>
+      </div>
+    </div>
+
+    <!-- 4-Column Product Grid -->
+    <div id="productsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5"></div>
+  </section>
+
+  <!-- =========================================================
+       5. SECTION 4 — FULL-WIDTH FOREST GREEN PROMO BANNER
+  ========================================================== -->
+  <section class="forest-green py-12 my-6 relative overflow-hidden">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 grid grid-cols-1 md:grid-cols-12 items-center gap-8">
+      <div class="md:col-span-7 space-y-3 text-center md:text-left">
+        <p id="bannerSubLabel" class="text-sm font-medium text-[#A9DF85]">Strategy Pattern &bull; FEFO Kasir</p>
+        <h2 class="text-2xl sm:text-3xl font-bold text-white leading-snug">
+          Dynamic &amp; Aggressive<br/>DiscountStrategy
+        </h2>
+        <div class="pt-2 flex flex-wrap justify-center md:justify-start gap-2.5">
+          <button onclick="openKasirModal()" class="border border-white text-white hover:bg-white hover:text-[#4E7D28] text-xs font-semibold px-6 py-2.5 rounded-sm transition inline-flex items-center gap-2">
+            <span>SIMULASI KASIR FEFO</span>
+            <span>&rarr;</span>
+          </button>
+          <button onclick="confirmDisposeExpired()" class="bg-white/15 hover:bg-white/25 text-white border border-white/40 text-xs font-semibold px-5 py-2.5 rounded-sm transition">
+            BUANG STOK KEDALUWARSA
+          </button>
+        </div>
+      </div>
+
+      <div class="md:col-span-5 flex justify-center md:justify-end">
+        <svg class="w-64 sm:w-72 h-auto" viewBox="0 0 300 180" fill="none">
+          <circle cx="115" cy="75" r="26" fill="#66B032"/>
+          <circle cx="155" cy="65" r="30" fill="#82CC4E"/>
+          <circle cx="195" cy="78" r="24" fill="#66B032"/>
+          <ellipse cx="132" cy="78" rx="11" ry="24" transform="rotate(-25 132 78)" fill="#F1C40F"/>
+          <path d="M180 88L218 68L204 96Z" fill="#E67E22"/>
+          <circle cx="105" cy="92" r="15" fill="#E74C3C"/>
+          <circle cx="208" cy="94" r="16" fill="#8E44AD"/>
+          <path d="M82 96H228L212 156C210 162 204 166 198 166H112C106 166 100 162 98 156L82 96Z" fill="#D49B54"/>
+          <path d="M78 96H232" stroke="#B67D38" stroke-width="6" stroke-linecap="round"/>
+          <path d="M92 118H218M96 140H214" stroke="#B67D38" stroke-width="2.5"/>
+          <path d="M120 96L125 166M155 96V166M190 96L185 166" stroke="#B67D38" stroke-width="2.5"/>
+        </svg>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       6. SECTION 5 — ANALYTICS & REPORTS (2 HORIZONTAL CARDS)
+  ========================================================== -->
+  <section id="reports" class="py-12 max-w-6xl mx-auto px-4 sm:px-6">
+    <div class="text-center space-y-1.5 mb-9">
+      <h2 class="text-2xl font-bold text-[#2D3436]">Analytics &amp; Reports</h2>
+      <div class="ornament-line text-sm">🌿</div>
+      <p class="text-xs text-[#7F8C8D]">Hasil kalkulasi Java <span class="font-medium text-[#2D3436]">PriorityService</span>, <span class="font-medium text-[#2D3436]">ReorderAdvisor</span>, dan <span class="font-medium text-[#2D3436]">LossCalculator</span></p>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+      <!-- Card 1: PriorityService & ReorderAdvisor -->
+      <div class="bg-white border border-[#EEF2EC] rounded-xl p-5 shadow-sm flex flex-col justify-between gap-4">
+        <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+          <span class="text-xs font-bold text-[#2D3436]">PriorityService &amp; ReorderAdvisor</span>
+          <span class="text-[10px] font-semibold bg-[#F4F9F1] text-[#66B032] px-2.5 py-1 rounded-full">Urgency &amp; Stock</span>
+        </div>
+        <div id="priorityReorderBody" class="space-y-2 text-xs max-h-72 overflow-y-auto pr-1"></div>
+      </div>
+
+      <!-- Card 2: LossCalculator & SalesHistory -->
+      <div class="bg-white border border-[#EEF2EC] rounded-xl p-5 shadow-sm flex flex-col justify-between gap-4">
+        <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+          <span class="text-xs font-bold text-[#2D3436]">LossCalculator &amp; SalesHistory</span>
+          <span class="text-[10px] font-semibold bg-[#F4F9F1] text-[#66B032] px-2.5 py-1 rounded-full">Financial</span>
+        </div>
+
+        <div class="grid grid-cols-2 gap-2.5 text-xs">
+          <div class="bg-[#F9FBF9] border border-[#E5EFE0] rounded-lg p-3">
+            <span class="block text-[10px] text-[#7F8C8D]">Total Pendapatan</span>
+            <span id="repRevenue" class="text-base font-bold text-[#66B032]">Rp 0</span>
+          </div>
+          <div class="bg-rose-50/60 border border-rose-100 rounded-lg p-3">
+            <span class="block text-[10px] text-[#7F8C8D]">Kerugian Expired</span>
+            <span id="repLoss" class="text-base font-bold text-rose-600">Rp 0</span>
+          </div>
+          <div class="bg-amber-50/60 border border-amber-100 rounded-lg p-3">
+            <span class="block text-[10px] text-[#7F8C8D]">Berisiko Tak Laku</span>
+            <span id="repAtRisk" class="text-sm font-bold text-amber-700">Rp 0</span>
+          </div>
+          <div class="bg-[#F4F9F1] border border-[#DCEBD3] rounded-lg p-3">
+            <span class="block text-[10px] text-[#7F8C8D]">Hemat Diskon</span>
+            <span id="repSavings" class="text-sm font-bold text-[#4E7D28]">Rp 0</span>
+          </div>
+        </div>
+
+        <div id="lossLinesBody" class="space-y-1.5 text-[11px] max-h-36 overflow-y-auto pr-1"></div>
+
+        <div id="latestReceiptPreview" class="text-[11px] text-[#7F8C8D] bg-slate-50 rounded-lg p-3">
+          Belum ada transaksi tercatat pada sesi ini.
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2">
+          <button onclick="openKasirModal()" class="leaf-green leaf-green-hover text-white text-xs font-semibold px-4 py-2 rounded-md transition">
+            Kasir FEFO
+          </button>
+          <button onclick="openReceiptHistoryModal()" class="bg-[#F4F9F1] hover:bg-[#E5EFE0] text-[#4E7D28] border border-[#DCEBD3] text-xs font-semibold px-3.5 py-2 rounded-md transition">
+            Riwayat Struk
+          </button>
+          <button onclick="confirmDisposeExpired()" class="bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 text-xs font-semibold px-3.5 py-2 rounded-md transition">
+            Buang Expired
+          </button>
+          <a href="/api/export" download="smartfood-report.json" class="bg-white hover:bg-[#F9FBF9] text-[#2D3436] border border-slate-200 text-xs font-semibold px-3.5 py-2 rounded-md transition">
+            Export JSON
+          </a>
+          <button onclick="openOodModal()" class="bg-white hover:bg-[#F9FBF9] text-[#2D3436] border border-slate-200 text-xs font-semibold px-3.5 py-2 rounded-md transition">
+            Arsitektur OOD
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Visual Analytics Strip: Status Distribution Chart + 14-Day SalesHistory -->
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mt-6">
+      <div class="bg-white border border-[#EEF2EC] rounded-xl p-5 shadow-sm space-y-3">
+        <div class="flex items-center justify-between border-b border-slate-100 pb-2.5">
+          <span class="text-xs font-bold text-[#2D3436]">Distribusi Status Kesegaran (Unit Stok)</span>
+          <span class="text-[10px] font-semibold bg-[#F4F9F1] text-[#66B032] px-2.5 py-0.5 rounded-full">EnumMap</span>
+        </div>
+        <div id="statusChartBar" class="w-full h-4 rounded-full overflow-hidden bg-slate-100 flex"></div>
+        <div id="statusChartLegend" class="grid grid-cols-2 sm:grid-cols-4 gap-2 text-[11px]"></div>
+      </div>
+
+      <div class="bg-white border border-[#EEF2EC] rounded-xl p-5 shadow-sm space-y-3">
+        <div class="flex items-center justify-between border-b border-slate-100 pb-2.5">
+          <span class="text-xs font-bold text-[#2D3436]">Permintaan 14 Hari Terakhir (SalesHistory)</span>
+          <span class="text-[10px] font-semibold bg-[#F4F9F1] text-[#66B032] px-2.5 py-0.5 rounded-full">DemandEstimator</span>
+        </div>
+        <div id="salesHistoryBody" class="space-y-1.5 text-[11px] max-h-36 overflow-y-auto pr-1"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Minimal Footer -->
+  <footer class="border-t border-slate-100 py-6 text-center text-[11px] text-[#7F8C8D]">
+    SmartFoodInventory &bull; Real Java OOD Web Application (<code class="text-[#4E7D28]">smartfood.web.SmartFoodWebServer</code>)
+  </footer>
+
+  <!-- =========================================================
+       MODALS: KASIR, ADD PRODUCT, STORAGE UNIT, OOD ARCHITECTURE
+  ========================================================== -->
+  <!-- 1. Kasir Modal (SalesService) -->
+  <div id="kasirModal" class="fixed inset-0 bg-black/40 hidden items-center justify-center z-40 p-4">
+    <div class="bg-white rounded-2xl max-w-lg w-full p-6 shadow-2xl space-y-4 max-h-[92vh] overflow-y-auto">
+      <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+        <div>
+          <span class="text-[10px] font-bold uppercase tracking-wider text-[#66B032]">SalesService (FEFO &amp; Batch)</span>
+          <h3 class="text-base font-bold text-[#2D3436]">Transaksi Kasir Java</h3>
+        </div>
+        <button onclick="closeModal('kasirModal')" class="text-slate-400 hover:text-slate-700 text-xl leading-none">&times;</button>
+      </div>
+
+      <!-- Mode Penjualan: SKU (FEFO) vs Batch Spesifik -->
+      <div class="flex gap-2 text-xs">
+        <button id="modeSkuBtn" onclick="setKasirMode('SKU')" class="flex-1 py-2 rounded-lg font-semibold leaf-green text-white transition">Jual per SKU (FEFO Otomatis)</button>
+        <button id="modeBatchBtn" onclick="setKasirMode('BATCH')" class="flex-1 py-2 rounded-lg font-semibold bg-slate-100 text-[#7F8C8D] transition">Jual Batch Spesifik</button>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
+        <div class="sm:col-span-2">
+          <label id="kasirSelectLabel" class="block font-semibold text-[#7F8C8D] mb-1">Pilih SKU Produk</label>
+          <select id="kasirTargetSelect" onchange="updateKasirPreview()" class="w-full border border-slate-200 rounded-lg px-3 py-2 font-medium text-[#2D3436] focus:outline-none focus:border-[#66B032]"></select>
+        </div>
+        <div>
+          <label class="block font-semibold text-[#7F8C8D] mb-1">Jumlah</label>
+          <input id="kasirQtyInput" type="number" value="1" min="1" oninput="updateKasirPreview()" class="w-full border border-slate-200 rounded-lg px-3 py-2 font-bold text-[#2D3436] focus:outline-none focus:border-[#66B032]" />
+        </div>
+      </div>
+
+      <div class="text-xs">
+        <label class="block font-semibold text-[#7F8C8D] mb-1">DiscountStrategy (Runtime Polymorphism)</label>
+        <select id="kasirStrategySelect" onchange="changeGlobalStrategy(this.value)" class="w-full border border-slate-200 rounded-lg px-3 py-2 font-medium text-[#2D3436] focus:outline-none focus:border-[#66B032]">
+          <option value="DYNAMIC">DynamicDiscountStrategy (Diskon Dinamis Standar)</option>
+          <option value="AGGRESSIVE">AggressiveDiscountStrategy (Cuci Gudang x1.25)</option>
+          <option value="NO_DISCOUNT">NoDiscountStrategy (0%)</option>
+        </select>
+      </div>
+
+      <div id="kasirCalcBox" class="bg-[#F9FBF9] border border-[#E5EFE0] rounded-xl p-3.5 text-xs space-y-1.5"></div>
+
+      <!-- Keranjang Belanja Multi-Item -->
+      <div class="border border-slate-200 rounded-xl p-3.5 space-y-2 text-xs">
+        <div class="flex items-center justify-between">
+          <span class="font-bold text-[#2D3436]">Keranjang Belanja (<span id="cartCountBadge">0</span> item)</span>
+          <button onclick="addToCart()" class="bg-[#F4F9F1] hover:bg-[#E5EFE0] text-[#4E7D28] border border-[#DCEBD3] font-semibold px-3 py-1 rounded-md">+ Tambah ke Keranjang</button>
+        </div>
+        <div id="kasirCartBox" class="space-y-1.5 text-[11px] text-[#7F8C8D]">
+          Belum ada item di keranjang. Anda bisa langsung klik <strong>Bayar Langsung</strong> atau tambahkan beberapa produk ke keranjang.
+        </div>
+      </div>
+
+      <div id="kasirReceiptBox" class="hidden bg-slate-50 border border-dashed border-[#66B032] rounded-xl p-3.5 text-xs space-y-1.5"></div>
+
+      <div class="flex flex-wrap items-center justify-between gap-2 pt-2">
+        <button onclick="triggerDemoException()" class="text-xs font-semibold text-rose-600 hover:underline">Uji Exception</button>
+        <div class="flex flex-wrap gap-2">
+          <button onclick="closeModal('kasirModal')" class="px-3.5 py-2 text-xs font-semibold text-[#7F8C8D] hover:bg-slate-100 rounded-lg">Tutup</button>
+          <button id="checkoutCartBtn" onclick="checkoutCart()" class="hidden bg-[#4E7D28] hover:bg-[#3f6720] text-white text-xs font-semibold px-4 py-2 rounded-lg">Checkout Keranjang</button>
+          <button onclick="executeSale()" class="leaf-green leaf-green-hover text-white text-xs font-semibold px-4 py-2 rounded-lg">Bayar Langsung</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 2. Add Product Batch Modal -->
+  <div id="addModal" class="fixed inset-0 bg-black/40 hidden items-center justify-center z-40 p-4">
+    <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl space-y-4 max-h-[92vh] overflow-y-auto">
+      <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+        <div>
+          <span class="text-[10px] font-bold uppercase tracking-wider text-[#66B032]">FoodProduct Factory</span>
+          <h3 class="text-base font-bold text-[#2D3436]">Tambah Produk / Batch Baru</h3>
+        </div>
+        <button onclick="closeModal('addModal')" class="text-slate-400 hover:text-slate-700 text-xl leading-none">&times;</button>
+      </div>
+      <div class="space-y-3 text-xs">
+        <div>
+          <label class="block font-semibold text-[#7F8C8D] mb-1">Nama Produk</label>
+          <input id="newProdName" type="text" placeholder="Contoh: Yogurt Segar 500ml" class="w-full border border-slate-200 rounded-lg px-3 py-2 focus:outline-none focus:border-[#66B032]" />
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block font-semibold text-[#7F8C8D] mb-1">SKU (Opsional)</label>
+            <input id="newProdSku" type="text" placeholder="Otomatis jika kosong" class="w-full border border-slate-200 rounded-lg px-3 py-2 focus:outline-none focus:border-[#66B032]" />
+          </div>
+          <div>
+            <label class="block font-semibold text-[#7F8C8D] mb-1">Kode Batch (Opsional)</label>
+            <input id="newProdBatchCode" type="text" placeholder="Otomatis jika kosong" class="w-full border border-slate-200 rounded-lg px-3 py-2 focus:outline-none focus:border-[#66B032]" />
+          </div>
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block font-semibold text-[#7F8C8D] mb-1">Subclass</label>
+            <select id="newProdType" onchange="onNewSubclassChange()" class="w-full border border-slate-200 rounded-lg px-3 py-2 bg-white">
+              <option value="DairyProduct">DairyProduct</option>
+              <option value="BakeryProduct">BakeryProduct</option>
+              <option value="MeatProduct">MeatProduct</option>
+              <option value="FrozenProduct">FrozenProduct</option>
+              <option value="DryGoodsProduct">DryGoodsProduct</option>
+            </select>
+          </div>
+          <div>
+            <label class="block font-semibold text-[#7F8C8D] mb-1">Stok Awal</label>
+            <input id="newProdStock" type="number" value="15" min="1" class="w-full border border-slate-200 rounded-lg px-3 py-2" />
+          </div>
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block font-semibold text-[#7F8C8D] mb-1">Harga Pokok (Rp)</label>
+            <input id="newProdCost" type="number" value="18000" min="100" class="w-full border border-slate-200 rounded-lg px-3 py-2" />
+          </div>
+          <div>
+            <label class="block font-semibold text-[#7F8C8D] mb-1">Harga Jual Dasar (Rp)</label>
+            <input id="newProdPrice" type="number" value="25000" min="100" class="w-full border border-slate-200 rounded-lg px-3 py-2" />
+          </div>
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block font-semibold text-[#7F8C8D] mb-1">Kedaluwarsa (Hari lagi)</label>
+            <input id="newProdDays" type="number" value="5" class="w-full border border-slate-200 rounded-lg px-3 py-2" />
+          </div>
+          <div>
+            <label class="block font-semibold text-[#7F8C8D] mb-1">Unit Penyimpanan</label>
+            <select id="newProdUnit" class="w-full border border-slate-200 rounded-lg px-3 py-2 bg-white"></select>
+          </div>
+        </div>
+        <div class="grid grid-cols-2 gap-3 items-end">
+          <div>
+            <div class="flex items-center justify-between mb-1">
+              <label class="font-semibold text-[#7F8C8D]">Pemasok (Supplier)</label>
+              <button type="button" onclick="toggleQuickSupplier()" class="text-[10px] font-bold text-[#66B032] hover:underline">+ Pemasok</button>
+            </div>
+            <select id="newProdSupplier" class="w-full border border-slate-200 rounded-lg px-3 py-2 bg-white"></select>
+          </div>
+          <label id="newProdSpecialWrap" class="flex items-center gap-2 pb-2 cursor-pointer">
+            <input id="newProdSpecial" type="checkbox" class="accent-[#66B032]" />
+            <span id="newProdSpecialLabel" class="font-medium text-[#2D3436]">UHT (tahan suhu ruang)</span>
+          </label>
+        </div>
+
+        <!-- Quick Add Supplier Form -->
+        <div id="quickSupplierBox" class="hidden bg-[#F9FBF9] border border-[#DCEBD3] rounded-xl p-3 space-y-2">
+          <p class="font-bold text-[#4E7D28] text-[11px]">Daftarkan Pemasok Baru</p>
+          <div class="grid grid-cols-3 gap-2">
+            <input id="newSupName" type="text" placeholder="Nama pemasok" class="col-span-2 border border-slate-200 rounded-lg px-2.5 py-1.5 bg-white" />
+            <input id="newSupLead" type="number" min="0" value="2" placeholder="Lead (h)" class="border border-slate-200 rounded-lg px-2.5 py-1.5 bg-white" />
+          </div>
+          <div class="flex justify-end gap-2">
+            <button type="button" onclick="toggleQuickSupplier(false)" class="text-[11px] text-[#7F8C8D] px-2 py-1">Batal</button>
+            <button type="button" onclick="saveNewSupplier()" class="leaf-green text-white text-[11px] font-semibold px-3 py-1 rounded-md">Tambah Pemasok</button>
+          </div>
+        </div>
+      </div>
+      <div class="flex justify-end gap-2 pt-2">
+        <button onclick="closeModal('addModal')" class="px-4 py-2 text-xs font-semibold text-[#7F8C8D] hover:bg-slate-100 rounded-lg">Batal</button>
+        <button onclick="saveNewProduct()" class="leaf-green leaf-green-hover text-white text-xs font-semibold px-5 py-2 rounded-lg">Simpan Batch</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 3. Storage Unit Temperature Modal -->
+  <div id="storageModal" class="fixed inset-0 bg-black/40 hidden items-center justify-center z-40 p-4">
+    <div class="bg-white rounded-2xl max-w-lg w-full p-6 shadow-2xl space-y-4 max-h-[92vh] overflow-y-auto">
+      <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+        <div>
+          <span class="text-[10px] font-bold uppercase tracking-wider text-[#66B032]">StorageUnit &amp; StorageCondition</span>
+          <h3 class="text-base font-bold text-[#2D3436]">Kontrol Suhu Unit Penyimpanan</h3>
+        </div>
+        <button onclick="closeModal('storageModal')" class="text-slate-400 hover:text-slate-700 text-xl leading-none">&times;</button>
+      </div>
+      <p class="text-xs text-[#7F8C8D]">Mengubah suhu di luar rentang ideal memicu <strong>penalti umur efektif</strong> sesuai sensitivitas masing-masing subclass <code>FoodProduct</code>.</p>
+      <div id="storageUnitsBody" class="space-y-2.5 text-xs"></div>
+
+      <!-- Form Tambah Unit Penyimpanan Baru -->
+      <div class="bg-[#F9FBF9] border border-[#DCEBD3] rounded-xl p-3.5 space-y-2 text-xs">
+        <p class="font-bold text-[#4E7D28]">+ Tambah Unit Penyimpanan Baru</p>
+        <div class="grid grid-cols-1 sm:grid-cols-4 gap-2">
+          <input id="newUnitId" type="text" placeholder="ID (mis. CH-03)" class="border border-slate-200 rounded-lg px-2.5 py-1.5 bg-white" />
+          <select id="newUnitCond" class="border border-slate-200 rounded-lg px-2.5 py-1.5 bg-white">
+            <option value="CHILLED">CHILLED (0..5°C)</option>
+            <option value="FROZEN">FROZEN (-25..-15°C)</option>
+            <option value="AMBIENT">AMBIENT (15..30°C)</option>
+          </select>
+          <input id="newUnitTemp" type="number" step="0.5" value="2.5" placeholder="Suhu °C" class="border border-slate-200 rounded-lg px-2.5 py-1.5 bg-white" />
+          <button onclick="saveNewStorageUnit()" class="leaf-green leaf-green-hover text-white font-semibold px-3 py-1.5 rounded-lg">Tambah Unit</button>
+        </div>
+      </div>
+
+      <div class="flex justify-end pt-1">
+        <button onclick="closeModal('storageModal')" class="px-4 py-2 text-xs font-semibold text-[#7F8C8D] hover:bg-slate-100 rounded-lg">Tutup</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 4. Edit Batch Modal -->
+  <div id="editBatchModal" class="fixed inset-0 bg-black/40 hidden items-center justify-center z-40 p-4">
+    <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl space-y-4">
+      <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+        <div>
+          <span class="text-[10px] font-bold uppercase tracking-wider text-[#66B032]">Encapsulation Mutator</span>
+          <h3 class="text-base font-bold text-[#2D3436]">Ubah Harga &amp; Unit Batch</h3>
+        </div>
+        <button onclick="closeModal('editBatchModal')" class="text-slate-400 hover:text-slate-700 text-xl leading-none">&times;</button>
+      </div>
+      <div class="space-y-3 text-xs">
+        <div class="bg-[#F9FBF9] border border-[#E5EFE0] rounded-xl p-3">
+          <p id="editBatchTitle" class="font-bold text-[#2D3436]">-</p>
+          <p id="editBatchMeta" class="text-[11px] text-[#7F8C8D] mt-0.5">-</p>
+        </div>
+        <input id="editBatchCode" type="hidden" />
+        <div>
+          <label class="block font-semibold text-[#7F8C8D] mb-1">Subclass FoodProduct (Tipe OOP Tetap)</label>
+          <input id="editBatchSubclass" type="text" readonly class="w-full border border-slate-200 rounded-lg px-3 py-2 bg-slate-50 text-[#7F8C8D] font-medium cursor-not-allowed" />
+        </div>
+        <div>
+          <label class="block font-semibold text-[#7F8C8D] mb-1">Harga Jual Dasar (Rp) &mdash; minimal harga pokok</label>
+          <input id="editBatchPrice" type="number" min="100" step="100" class="w-full border border-slate-200 rounded-lg px-3 py-2 font-bold text-[#2D3436] focus:outline-none focus:border-[#66B032]" />
+        </div>
+        <div>
+          <label class="block font-semibold text-[#7F8C8D] mb-1">Pindahkan Unit Penyimpanan</label>
+          <select id="editBatchUnit" class="w-full border border-slate-200 rounded-lg px-3 py-2 bg-white"></select>
+        </div>
+      </div>
+      <div class="flex justify-end gap-2 pt-2">
+        <button onclick="closeModal('editBatchModal')" class="px-4 py-2 text-xs font-semibold text-[#7F8C8D] hover:bg-slate-100 rounded-lg">Batal</button>
+        <button onclick="saveBatchEdit()" class="leaf-green leaf-green-hover text-white text-xs font-semibold px-5 py-2 rounded-lg">Simpan Perubahan</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 5. Receipt History Modal -->
+  <div id="receiptHistoryModal" class="fixed inset-0 bg-black/40 hidden items-center justify-center z-40 p-4">
+    <div class="bg-white rounded-2xl max-w-xl w-full p-6 shadow-2xl space-y-4 max-h-[90vh] overflow-y-auto">
+      <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+        <div>
+          <span class="text-[10px] font-bold uppercase tracking-wider text-[#66B032]">SalesHistory &amp; Receipts</span>
+          <h3 class="text-base font-bold text-[#2D3436]">Riwayat Struk Transaksi</h3>
+        </div>
+        <button onclick="closeModal('receiptHistoryModal')" class="text-slate-400 hover:text-slate-700 text-xl leading-none">&times;</button>
+      </div>
+      <div id="receiptHistoryBody" class="space-y-3 text-xs"></div>
+      <div class="flex justify-end pt-1">
+        <button onclick="closeModal('receiptHistoryModal')" class="px-4 py-2 text-xs font-semibold text-[#7F8C8D] hover:bg-slate-100 rounded-lg">Tutup</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 6. Confirmation Dialog Modal -->
+  <div id="confirmModal" class="fixed inset-0 bg-black/40 hidden items-center justify-center z-50 p-4">
+    <div class="bg-white rounded-2xl max-w-sm w-full p-6 shadow-2xl space-y-4">
+      <div>
+        <span class="text-[10px] font-bold uppercase tracking-wider text-amber-600">Konfirmasi Aksi</span>
+        <h3 id="confirmTitle" class="text-base font-bold text-[#2D3436] mt-0.5">Lanjutkan?</h3>
+        <p id="confirmMessage" class="text-xs text-[#7F8C8D] mt-1.5 leading-relaxed"></p>
+      </div>
+      <div class="flex justify-end gap-2 pt-1">
+        <button onclick="closeModal('confirmModal')" class="px-4 py-2 text-xs font-semibold text-[#7F8C8D] hover:bg-slate-100 rounded-lg">Batal</button>
+        <button id="confirmOkBtn" class="leaf-green leaf-green-hover text-white text-xs font-semibold px-4 py-2 rounded-lg">Ya, Lanjutkan</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Hidden Printable Receipt Container -->
+  <div id="printReceiptArea" class="hidden"></div>
+
+  <!-- 4. OOD Class Architecture Modal -->
+  <div id="oodModal" class="fixed inset-0 bg-black/40 hidden items-center justify-center z-40 p-4">
+    <div class="bg-white rounded-2xl max-w-2xl w-full p-6 shadow-2xl space-y-4">
+      <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+        <div>
+          <span class="text-[10px] font-bold uppercase tracking-wider text-[#66B032]">Class Diagram &amp; Package</span>
+          <h3 class="text-base font-bold text-[#2D3436]">Arsitektur OOD SmartFoodInventory (Java)</h3>
+        </div>
+        <button onclick="closeModal('oodModal')" class="text-slate-400 hover:text-slate-700 text-xl leading-none">&times;</button>
+      </div>
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
+        <div class="p-3.5 rounded-xl bg-[#F9FBF9] border border-[#DCEBD3]">
+          <p class="font-bold text-[#4E7D28] mb-1">1. Inheritance &amp; Abstraction (smartfood.model)</p>
+          <p class="text-[#7F8C8D]">Abstract <strong>FoodProduct</strong> diturunkan menjadi <em>DairyProduct</em>, <em>BakeryProduct</em>, <em>MeatProduct</em>, <em>FrozenProduct</em>, dan <em>DryGoodsProduct</em>, serta berelasi dengan <em>StorageUnit</em> &amp; <em>Supplier</em>.</p>
+        </div>
+        <div class="p-3.5 rounded-xl bg-[#F9FBF9] border border-[#DCEBD3]">
+          <p class="font-bold text-[#4E7D28] mb-1">2. Strategy Pattern (smartfood.strategy)</p>
+          <p class="text-[#7F8C8D]">Interface <strong>DiscountStrategy</strong> diimplementasikan oleh <em>DynamicDiscountStrategy</em>, <em>AggressiveDiscountStrategy</em>, dan <em>NoDiscountStrategy</em>, ditukar saat runtime.</p>
+        </div>
+        <div class="p-3.5 rounded-xl bg-[#F9FBF9] border border-[#DCEBD3]">
+          <p class="font-bold text-[#4E7D28] mb-1">3. Services &amp; Facade (smartfood.service)</p>
+          <p class="text-[#7F8C8D]"><strong>InventoryManager</strong> menjadi Facade bagi <strong>SalesService</strong> (FEFO), <strong>PriorityService</strong>, <strong>ReorderAdvisor</strong>, dan <strong>LossCalculator</strong>.</p>
+        </div>
+        <div class="p-3.5 rounded-xl bg-rose-50/60 border border-rose-100">
+          <p class="font-bold text-rose-700 mb-1">4. Exceptions &amp; Web API (smartfood.exception + web)</p>
+          <p class="text-[#7F8C8D]"><strong>InventoryException</strong> membawahi <em>ExpiredProductException</em>, <em>InsufficientStockException</em>, <em>ProductNotFoundException</em>, dan <em>InvalidDataException</em> yang langsung dilayani oleh <strong>SmartFoodWebServer</strong>.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    let appState = null;
+    let currentFilter = 'ALL';
+    let kasirMode = 'SKU'; // 'SKU' | 'BATCH'
+    let kasirCart = []; // [{ mode, target, qty, label }]
+    let pendingConfirmAction = null;
+
+    function toggleMobileNav(forceState) {
+      const drawer = document.getElementById('mobileNavDrawer');
+      if (typeof forceState === 'boolean') {
+        drawer.classList.toggle('hidden', !forceState);
+      } else {
+        drawer.classList.toggle('hidden');
+      }
+    }
+
+    function openConfirm(title, message, onConfirm) {
+      document.getElementById('confirmTitle').textContent = title;
+      document.getElementById('confirmMessage').textContent = message;
+      pendingConfirmAction = onConfirm;
+      document.getElementById('confirmOkBtn').onclick = async () => {
+        closeModal('confirmModal');
+        if (pendingConfirmAction) {
+          const fn = pendingConfirmAction;
+          pendingConfirmAction = null;
+          await fn();
+        }
+      };
+      openModal('confirmModal');
+    }
+
+    function confirmReset() {
+      openConfirm(
+        'Reset Simulasi?',
+        'Seluruh transaksi, stok, suhu, dan tanggal simulasi akan dikembalikan ke data awal (02 Des 2026).',
+        resetSimulation
+      );
+    }
+
+    function confirmDisposeExpired() {
+      openConfirm(
+        'Buang Stok Kedaluwarsa?',
+        'Semua batch yang berstatus EXPIRED dengan stok > 0 akan dikosongkan dan dicatat ke log kerugian riil.',
+        disposeExpiredBatches
+      );
+    }
+
+    const formatRp = (num) => 'Rp ' + Math.round(num || 0).toLocaleString('id-ID');
+
+    function escapeHtml(text) {
+      return String(text ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    async function apiRequest(url, method = 'GET', payload = null) {
+      const options = { method, headers: {} };
+      if (payload !== null) {
+        options.headers['Content-Type'] = 'application/json';
+        options.body = JSON.stringify(payload);
+      }
+      const res = await fetch(url, options);
+      const data = await res.json();
+      if (!res.ok) {
+        const err = new Error(data.message || 'Terjadi kesalahan pada server Java');
+        err.exceptionName = data.exception || 'InventoryException';
+        throw err;
+      }
+      return data;
+    }
+
+    function showToast(title, msg, isSuccess = false) {
+      const toast = document.getElementById('exceptionToast');
+      const badge = document.getElementById('toastBadge');
+      const titleEl = document.getElementById('toastTitle');
+      if (isSuccess) {
+        toast.className = 'fixed bottom-5 right-5 z-50 max-w-sm bg-white border-l-4 border-[#66B032] shadow-2xl rounded-xl p-4 border border-slate-100';
+        badge.className = 'w-8 h-8 rounded-full bg-[#F4F9F1] text-[#4E7D28] flex items-center justify-center shrink-0 font-bold text-xs';
+        badge.textContent = '✓';
+        titleEl.className = 'text-xs font-bold text-[#4E7D28]';
+      } else {
+        toast.className = 'fixed bottom-5 right-5 z-50 max-w-sm bg-white border-l-4 border-rose-500 shadow-2xl rounded-xl p-4 border border-slate-100';
+        badge.className = 'w-8 h-8 rounded-full bg-rose-50 text-rose-600 flex items-center justify-center shrink-0 font-bold text-xs';
+        badge.textContent = '!';
+        titleEl.className = 'text-xs font-bold text-rose-600';
+      }
+      titleEl.textContent = title;
+      document.getElementById('toastMsg').textContent = msg;
+      toast.classList.remove('hidden');
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => toast.classList.add('hidden'), 4500);
+    }
+
+    function handleApiError(err) {
+      showToast(err.exceptionName || 'InventoryException', err.message, false);
+    }
+
+    function pickFoodIcon(item) {
+      const name = (item.name || '').toLowerCase();
+      if (name.includes('susu') || name.includes('milk')) return 'milk';
+      if (name.includes('yogurt') || name.includes('keju') || name.includes('cheese')) return 'cheese';
+      if (name.includes('roti') || name.includes('bread')) return 'bread';
+      if (name.includes('ayam') || name.includes('daging') || name.includes('sosis') || name.includes('beef')) return 'beef';
+      if (name.includes('nugget') || name.includes('es krim')) return 'nugget';
+      if (name.includes('brokoli') || name.includes('sayur')) return 'broccoli';
+      if (name.includes('apel')) return 'apple';
+      if (item.subclass === 'DairyProduct') return 'milk';
+      if (item.subclass === 'BakeryProduct') return 'bread';
+      if (item.subclass === 'MeatProduct') return 'beef';
+      if (item.subclass === 'FrozenProduct') return 'nugget';
+      return 'rice';
+    }
+
+    function getFoodSvg(icon) {
+      const svgs = {
+        milk: `<svg class="w-24 h-24" viewBox="0 0 100 100" fill="none"><rect x="32" y="32" width="36" height="54" rx="6" fill="#EBF5FB" stroke="#AED6F1" stroke-width="2"/><path d="M32 34L42 18H58L68 34H32Z" fill="#D6EAF8"/><rect x="42" y="13" width="16" height="5" rx="2" fill="#3498DB"/><rect x="32" y="50" width="36" height="16" fill="#66B032" fill-opacity="0.2"/></svg>`,
+        bread: `<svg class="w-24 h-24" viewBox="0 0 100 100" fill="none"><path d="M22 46C22 32 36 26 50 26C64 26 78 32 78 46C78 52 74 55 72 56V76C72 80 68 82 64 82H36C32 82 28 80 28 76V56C26 55 22 52 22 46Z" fill="#E67E22"/><path d="M28 48C28 38 38 33 50 33C62 33 72 38 72 48V75H28V48Z" fill="#FDEBD0"/></svg>`,
+        beef: `<svg class="w-24 h-24" viewBox="0 0 100 100" fill="none"><path d="M22 54C22 36 42 28 62 32C76 35 82 48 76 62C70 74 48 76 34 70C25 66 22 60 22 54Z" fill="#C0392B"/><path d="M32 52C36 42 52 38 64 43" stroke="#FADBD8" stroke-width="4" stroke-linecap="round"/><circle cx="58" cy="56" r="5" fill="#FADBD8"/></svg>`,
+        broccoli: `<svg class="w-24 h-24" viewBox="0 0 100 100" fill="none"><path d="M44 54H56L60 82H40L44 54Z" fill="#82CC4E"/><circle cx="36" cy="44" r="15" fill="#4E7D28"/><circle cx="64" cy="44" r="15" fill="#4E7D28"/><circle cx="50" cy="34" r="17" fill="#66B032"/></svg>`,
+        nugget: `<svg class="w-24 h-24" viewBox="0 0 100 100" fill="none"><rect x="24" y="24" width="52" height="58" rx="10" fill="#FEF9E7" stroke="#F9E79F" stroke-width="2"/><ellipse cx="43" cy="48" rx="10" ry="7" fill="#E67E22"/><ellipse cx="58" cy="60" rx="10" ry="7" fill="#D35400"/><ellipse cx="42" cy="66" rx="9" ry="6" fill="#F39C12"/></svg>`,
+        cheese: `<svg class="w-24 h-24" viewBox="0 0 100 100" fill="none"><path d="M20 64L52 30L80 64H20Z" fill="#F4D03F"/><rect x="20" y="64" width="60" height="16" rx="3" fill="#F1C40F"/><circle cx="42" cy="56" r="4" fill="#D4AC0D"/><circle cx="60" cy="58" r="5" fill="#D4AC0D"/><circle cx="36" cy="72" r="3.5" fill="#D4AC0D"/></svg>`,
+        apple: `<svg class="w-24 h-24" viewBox="0 0 100 100" fill="none"><path d="M50 28C50 20 58 16 64 18C64 24 58 29 50 28Z" fill="#66B032"/><path d="M50 30C36 30 26 40 26 56C26 72 38 82 50 82C62 82 74 72 74 56C74 40 64 30 50 30Z" fill="#E74C3C"/><path d="M38 38C34 42 33 48 34 53" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round"/></svg>`,
+        rice: `<svg class="w-24 h-24" viewBox="0 0 100 100" fill="none"><rect x="28" y="24" width="44" height="58" rx="8" fill="#F4F9F1" stroke="#66B032" stroke-width="2"/><path d="M28 46H72V64H28V46Z" fill="#66B032"/><circle cx="50" cy="55" r="5" fill="#FFFFFF"/></svg>`
+      };
+      return svgs[icon] || svgs.rice;
+    }
+
+    async function loadInitialState() {
+      try {
+        appState = await apiRequest('/api/state');
+        renderAll();
+      } catch (err) {
+        handleApiError(err);
+      }
+    }
+
+    async function stepDay(days) {
+      try {
+        appState = await apiRequest('/api/step-day', 'POST', { days });
+        renderAll();
+        showToast('Simulasi Waktu', `Tanggal sistem maju ke ${appState.todayFormatted}.`, true);
+      } catch (err) {
+        handleApiError(err);
+      }
+    }
+
+    async function resetSimulation() {
+      try {
+        appState = await apiRequest('/api/reset', 'POST', {});
+        renderAll();
+        showToast('Reset Demo', `Data demo dikembalikan ke ${appState.todayFormatted}.`, true);
+      } catch (err) {
+        handleApiError(err);
+      }
+    }
+
+    function setCategoryFilter(cat) {
+      currentFilter = cat;
+      document.getElementById('heroCategorySelect').value = cat;
+      document.querySelectorAll('.cat-tab').forEach(btn => {
+        const active = btn.dataset.cat === cat;
+        btn.className = active
+          ? 'cat-tab relative z-10 leaf-green text-white text-[11px] font-semibold px-4 py-2 rounded-sm border border-[#66B032] transition'
+          : 'cat-tab relative z-10 bg-white text-[#7F8C8D] hover:border-[#66B032] text-[11px] font-semibold px-4 py-2 rounded-sm border border-slate-200 transition';
+      });
+      renderProducts();
+    }
+
+    function syncFilterFromHero(val) {
+      setCategoryFilter(val);
+    }
+
+    async function changeGlobalStrategy(val) {
+      try {
+        appState = await apiRequest('/api/strategy', 'POST', { strategy: val });
+        renderAll();
+      } catch (err) {
+        handleApiError(err);
+      }
+    }
+
+    function renderProducts() {
+      if (!appState) return;
+      const grid = document.getElementById('productsGrid');
+      const searchEl = document.getElementById('productSearchInput');
+      const sortEl = document.getElementById('productSortSelect');
+      const query = (searchEl ? searchEl.value : '').trim().toLowerCase();
+      const sortMode = sortEl ? sortEl.value : 'DEFAULT';
+
+      let filtered = currentFilter === 'ALL'
+        ? [...appState.batches]
+        : appState.batches.filter(b => b.subclass === currentFilter);
+
+      if (query) {
+        filtered = filtered.filter(b =>
+          (b.name || '').toLowerCase().includes(query)
+          || (b.sku || '').toLowerCase().includes(query)
+          || (b.batchCode || '').toLowerCase().includes(query)
+          || (b.storageUnitId || '').toLowerCase().includes(query)
+        );
+      }
+
+      if (sortMode === 'EXPIRY_ASC') {
+        filtered.sort((a, b) => a.effectiveDaysLeft - b.effectiveDaysLeft || a.batchCode.localeCompare(b.batchCode));
+      } else if (sortMode === 'PRIORITY_DESC') {
+        filtered.sort((a, b) => (b.priorityScore || 0) - (a.priorityScore || 0));
+      } else if (sortMode === 'STOCK_ASC') {
+        filtered.sort((a, b) => a.quantity - b.quantity);
+      } else if (sortMode === 'PRICE_ASC') {
+        filtered.sort((a, b) => a.finalPrice - b.finalPrice);
+      }
+
+      const countEl = document.getElementById('productsCountLabel');
+      if (countEl) countEl.textContent = `${filtered.length} batch`;
+
+      if (filtered.length === 0) {
+        grid.innerHTML = `<div class="col-span-full text-center py-10 bg-[#F9FBF9] border border-[#E5EFE0] rounded-xl text-xs text-[#7F8C8D]">Tidak ada batch produk yang cocok dengan filter atau pencarian Anda.</div>`;
+        return;
+      }
+
+      grid.innerHTML = filtered.map(b => {
+        let badge = { text: 'FRESH', cls: 'leaf-green text-white' };
+        if (b.quantity === 0) badge = { text: 'HABIS', cls: 'bg-slate-400 text-white' };
+        else if (b.status === 'EXPIRED') badge = { text: 'EXPIRED', cls: 'bg-rose-500 text-white' };
+        else if (b.status === 'CRITICAL') badge = { text: 'KRITIS', cls: 'bg-orange-600 text-white' };
+        else if (b.status === 'NEAR_EXPIRY') badge = { text: 'NEAR EXPIRY', cls: 'bg-amber-500 text-white' };
+
+        const eff = b.effectiveDaysLeft;
+        const daysLabel = `${eff}h efektif`;
+        const penaltyNote = b.storagePenaltyDays > 0 ? ` (penalti -${b.storagePenaltyDays}h)` : '';
+        const pct = Math.round((b.discountRate || 0) * 100);
+        const icon = pickFoodIcon(b);
+
+        return `
+          <div class="product-card rounded-lg p-4 relative flex flex-col items-center text-center ${b.quantity === 0 ? 'opacity-65' : ''}">
+            <!-- Top-left ribbon badge -->
+            <span class="absolute top-3 left-0 ${badge.cls} text-[9px] font-bold tracking-wider px-2.5 py-1 rounded-r-xs">
+              ${badge.text}
+            </span>
+
+            <!-- Top-right Action Buttons (Edit, Hapus & Kasir) -->
+            <div class="absolute top-2.5 right-2.5 flex items-center gap-0.5">
+              <button onclick="openEditModal('${escapeHtml(b.batchCode)}')" title="Ubah Harga / Pindah Unit ${escapeHtml(b.batchCode)}" class="text-[#7F8C8D] hover:text-[#4E7D28] transition p-1">
+                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"/>
+                </svg>
+              </button>
+              <button onclick="confirmDeleteBatch('${escapeHtml(b.batchCode)}', '${escapeHtml(b.name)}')" title="Hapus Batch ${escapeHtml(b.batchCode)}" class="text-[#7F8C8D] hover:text-rose-600 transition p-1">
+                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/>
+                </svg>
+              </button>
+              <button onclick="openKasirWithBatch('${escapeHtml(b.batchCode)}', '${escapeHtml(b.sku)}')" title="Beli ${escapeHtml(b.name)}" class="text-[#7F8C8D] hover:text-[#66B032] transition p-1">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z"/>
+                </svg>
+              </button>
+            </div>
+
+            <!-- Center Food SVG -->
+            <div class="my-5 flex items-center justify-center">
+              ${getFoodSvg(icon)}
+            </div>
+
+            <!-- Info -->
+            <h3 class="text-sm font-semibold text-[#2D3436] leading-snug">${escapeHtml(b.name)}</h3>
+            <p class="text-[10px] font-semibold text-[#4E7D28] mt-0.5">${escapeHtml(b.batchCode)} &bull; ${escapeHtml(b.sku)} &bull; ${escapeHtml(b.storageUnitId)}${b.storedProperly ? '' : ' ⚠'}</p>
+            <p class="text-[11px] text-[#7F8C8D] mt-0.5">${escapeHtml(b.subclass)} &bull; ${daysLabel}${penaltyNote} &bull; Stok ${b.quantity}</p>
+
+            <div class="mt-2 flex items-center justify-center gap-1.5 text-xs flex-wrap">
+              <span class="font-bold text-[#66B032]">${formatRp(b.finalPrice)}</span>
+              ${pct > 0 ? `<span class="line-through text-[#7F8C8D] text-[11px]">${formatRp(b.basePrice)}</span><span class="text-[10px] font-bold bg-[#F4F9F1] text-[#4E7D28] px-1.5 py-0.5 rounded">-${pct}%</span>` : ''}
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function renderOverviewAndReports() {
+      if (!appState) return;
+      document.getElementById('simDateText').textContent = appState.todayFormatted;
+      document.getElementById('heroStrategySelect').value = appState.activeStrategy;
+      document.getElementById('kasirStrategySelect').value = appState.activeStrategy;
+      document.getElementById('bannerSubLabel').textContent = `Aktif: ${appState.strategyName} • FEFO Kasir`;
+
+      const sum = appState.summary;
+      const db = appState.storage || {};
+      const dbBadge = document.getElementById('dbStatusBadge');
+      if (dbBadge) {
+        if (db.connected) {
+          dbBadge.className = 'text-[10px] font-semibold px-2.5 py-1 rounded-full bg-[#F4F9F1] text-[#4E7D28] border border-[#DCEBD3]';
+          dbBadge.textContent = '● ' + (db.mode || 'MySQL Connected');
+        } else {
+          dbBadge.className = 'text-[10px] font-semibold px-2.5 py-1 rounded-full bg-amber-50 text-amber-700 border border-amber-200';
+          dbBadge.textContent = '○ ' + (db.mode || 'In-Memory');
+        }
+        dbBadge.title = db.statusMessage || '';
+      }
+      document.getElementById('ovTotalStock').textContent = `${sum.totalStock} unit`;
+      document.getElementById('ovNearExpiry').textContent = `${sum.nearExpiryCount} batch`;
+      document.getElementById('ovRevenue').textContent = formatRp(sum.totalRevenue);
+
+      const alertsBox = document.getElementById('alertsBox');
+      if (sum.alerts && sum.alerts.length > 0) {
+        alertsBox.className = 'bg-amber-50/70 border border-amber-200/80 rounded-xl p-3 text-[11px] space-y-1 max-h-28 overflow-y-auto';
+        alertsBox.innerHTML = sum.alerts.map(a => `<p class="text-amber-900 font-medium">&bull; ${escapeHtml(a)}</p>`).join('');
+      } else {
+        alertsBox.className = 'bg-[#F4F9F1] border border-[#DCEBD3] rounded-xl p-3 text-[11px]';
+        alertsBox.innerHTML = '<p class="text-[#4E7D28] font-semibold">Semua unit penyimpanan dan batch dalam kondisi aman.</p>';
+      }
+
+      // Reports Card 1: PriorityService & ReorderAdvisor
+      const prBox = document.getElementById('priorityReorderBody');
+      const topPriority = (appState.priorityList || []).slice(0, 3);
+      const recs = appState.reorderRecommendations || [];
+
+      let prHtml = topPriority.map(p => `
+        <div class="flex items-center justify-between bg-[#F9FBF9] px-3 py-2 rounded-lg gap-2">
+          <div>
+            <strong>${escapeHtml(p.name)}</strong> <span class="text-[#7F8C8D]">(${escapeHtml(p.batchCode)})</span>
+            <span class="block text-[10px] text-[#7F8C8D]">Efektif ${p.effectiveDaysLeft}h &bull; Stok ${p.quantity} &bull; Skor ${p.priorityScore}</span>
+          </div>
+          <span class="text-[10px] font-bold px-2 py-0.5 rounded-full shrink-0 ${p.priorityLevel === 'TINGGI' ? 'bg-amber-100 text-amber-700' : 'bg-[#E5EFE0] text-[#4E7D28]'}">${escapeHtml(p.priorityLevel)}</span>
+        </div>
+      `).join('');
+
+      prHtml += recs.map(r => `
+        <div class="flex items-center justify-between bg-slate-50 px-3 py-2 rounded-lg gap-2">
+          <div>
+            <strong>${escapeHtml(r.productName)}</strong> <span class="text-[#7F8C8D]">(${escapeHtml(r.sku)})</span>
+            <span class="block text-[10px] text-[#7F8C8D]">Saran pesan <strong>${r.recommendedQty}</strong> unit &bull; ${escapeHtml(r.supplierName)} (${escapeHtml(r.urgencyLabel)})</span>
+          </div>
+          <button onclick="restockSku('${escapeHtml(r.sku)}', ${r.recommendedQty})" class="leaf-green leaf-green-hover text-white text-[10px] font-semibold px-2.5 py-1.5 rounded-sm shrink-0">+ Restock</button>
+        </div>
+      `).join('');
+
+      prBox.innerHTML = prHtml || '<p class="text-[#7F8C8D]">Semua stok dalam kondisi optimal.</p>';
+
+      // Reports Card 2: LossCalculator & SalesHistory
+      const lr = appState.lossReport;
+      document.getElementById('repRevenue').textContent = formatRp(sum.totalRevenue);
+      document.getElementById('repLoss').textContent = formatRp(lr.expiredLoss);
+      document.getElementById('repAtRisk').textContent = formatRp(lr.atRiskLoss);
+      document.getElementById('repSavings').textContent = formatRp(lr.savings);
+
+      const lossLinesBox = document.getElementById('lossLinesBody');
+      const lines = lr.lines || [];
+      const disposals = appState.disposalLog || [];
+      let lossHtml = lines.map(l => {
+        const isExp = l.type === 'EXPIRED';
+        const badgeCls = isExp ? 'bg-rose-100 text-rose-700' : 'bg-amber-100 text-amber-700';
+        const label = isExp ? 'EXPIRED' : 'BERISIKO';
+        const extra = !isExp && l.mitigatedLoss < l.fullLoss
+          ? `<span class="text-[#4E7D28]">(pasca diskon: ${formatRp(l.mitigatedLoss)})</span>`
+          : '';
+        return `
+          <div class="flex items-center justify-between gap-2 bg-[#F9FBF9] border border-slate-100 px-2.5 py-1.5 rounded-lg">
+            <div>
+              <strong>${escapeHtml(l.productName)}</strong> <span class="text-[#7F8C8D]">(${escapeHtml(l.batchCode)} &bull; ${l.quantity} unit)</span>
+              <span class="block text-[10px] text-rose-600">${formatRp(l.fullLoss)} ${extra}</span>
+            </div>
+            <span class="text-[9px] font-bold px-2 py-0.5 rounded-full shrink-0 ${badgeCls}">${label}</span>
+          </div>
+        `;
+      }).join('');
+
+      if (disposals.length > 0) {
+        lossHtml += disposals.map(d => `
+          <div class="flex items-center justify-between gap-2 bg-rose-50/50 border border-rose-100 px-2.5 py-1.5 rounded-lg">
+            <div>
+              <strong>Dibuang: ${escapeHtml(d.productName)}</strong> <span class="text-[#7F8C8D]">(${escapeHtml(d.batchCode)} &bull; ${d.quantity} unit)</span>
+              <span class="block text-[10px] text-[#7F8C8D]">${escapeHtml(d.date)} &bull; Rugi riil ${formatRp(d.value)}</span>
+            </div>
+            <span class="text-[9px] font-bold px-2 py-0.5 rounded-full shrink-0 bg-slate-200 text-slate-700">DISPOSED</span>
+          </div>
+        `).join('');
+      }
+      lossLinesBox.innerHTML = lossHtml || '<p class="text-[#7F8C8D] bg-[#F9FBF9] rounded-lg px-3 py-2">Tidak ada batch kedaluwarsa atau berisiko tak laku.</p>';
+
+      const recPreview = document.getElementById('latestReceiptPreview');
+      if (appState.receipts && appState.receipts.length > 0) {
+        const last = appState.receipts[0];
+        const lineStr = last.lines.map(l => `${l.batchCode} (${l.quantity}x)`).join(', ');
+        recPreview.innerHTML = `
+          Terakhir: <strong>${escapeHtml(last.receiptNo)}</strong> &mdash; ${escapeHtml(lineStr)} &bull;
+          <strong class="text-[#66B032]">${formatRp(last.total)}</strong>
+          <span class="text-[#7F8C8D]">(Hemat ${formatRp(last.totalDiscount)})</span>
+        `;
+      } else {
+        recPreview.textContent = 'Belum ada transaksi tercatat pada sesi ini.';
+      }
+
+      // Status Distribution Chart
+      const sc = sum.statusSummary || {};
+      const statusDefs = [
+        { key: 'FRESH', label: 'Segar', color: '#66B032' },
+        { key: 'NEAR_EXPIRY', label: 'Mendekati', color: '#F59E0B' },
+        { key: 'CRITICAL', label: 'Kritis', color: '#EA580C' },
+        { key: 'EXPIRED', label: 'Kedaluwarsa', color: '#E11D48' }
+      ];
+      const totalUnits = statusDefs.reduce((s, d) => s + (sc[d.key] || 0), 0);
+      document.getElementById('statusChartBar').innerHTML = totalUnits > 0
+        ? statusDefs.map(d => {
+            const val = sc[d.key] || 0;
+            const pct = (val / totalUnits) * 100;
+            return pct > 0 ? `<div style="width:${pct.toFixed(1)}%;background:${d.color}" title="${d.label}: ${val} unit"></div>` : '';
+          }).join('')
+        : '<div class="w-full bg-slate-200"></div>';
+
+      document.getElementById('statusChartLegend').innerHTML = statusDefs.map(d => {
+        const val = sc[d.key] || 0;
+        const pct = totalUnits > 0 ? Math.round((val / totalUnits) * 100) : 0;
+        return `
+          <div class="bg-[#F9FBF9] border border-slate-100 rounded-lg px-2.5 py-1.5 flex items-center gap-2">
+            <span class="w-2.5 h-2.5 rounded-full shrink-0" style="background:${d.color}"></span>
+            <div>
+              <span class="block text-[10px] text-[#7F8C8D]">${d.label}</span>
+              <strong class="text-[#2D3436]">${val} (${pct}%)</strong>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      // 14-Day SalesHistory Summary
+      const shBox = document.getElementById('salesHistoryBody');
+      const shList = appState.salesHistorySummary || [];
+      const max14 = Math.max(1, ...shList.map(x => x.total14Days || 0));
+      shBox.innerHTML = shList.length > 0
+        ? shList.map(item => {
+            const w = Math.round(((item.total14Days || 0) / max14) * 100);
+            return `
+              <div class="space-y-0.5">
+                <div class="flex justify-between">
+                  <span class="font-medium text-[#2D3436]">${escapeHtml(item.name)} <span class="text-[#7F8C8D]">(${escapeHtml(item.sku)})</span></span>
+                  <span class="text-[#4E7D28] font-semibold">${item.total14Days} unit &bull; ${item.dailyAvg}/hari</span>
+                </div>
+                <div class="w-full h-1.5 bg-slate-100 rounded-full overflow-hidden">
+                  <div class="h-full leaf-green rounded-full" style="width:${w}%"></div>
+                </div>
+              </div>
+            `;
+          }).join('')
+        : '<p class="text-[#7F8C8D]">Belum ada riwayat penjualan 14 hari.</p>';
+    }
+
+    async function restockSku(sku, qty) {
+      try {
+        const res = await apiRequest('/api/restock', 'POST', { sku, qty });
+        appState = res.state;
+        renderAll();
+        showToast('Restock Berhasil', `Batch baru ${res.addedBatchCode} (${qty} unit) ditambahkan untuk ${sku}.`, true);
+      } catch (err) {
+        handleApiError(err);
+      }
+    }
+
+    async function disposeExpiredBatches() {
+      try {
+        const res = await apiRequest('/api/dispose-expired', 'POST', {});
+        appState = res.state;
+        renderAll();
+        if (res.disposedValue > 0) {
+          showToast('Pembuangan Selesai', `Stok kedaluwarsa dibuang. Kerugian riil dicatat: ${formatRp(res.disposedValue)}.`, true);
+        } else {
+          showToast('Info Gudang', 'Tidak ada stok kedaluwarsa yang perlu dibuang saat ini.', true);
+        }
+      } catch (err) {
+        handleApiError(err);
+      }
+    }
+
+    async function triggerDemoException() {
+      try {
+        await apiRequest('/api/demo-exception', 'POST', {});
+      } catch (err) {
+        handleApiError(err);
+      }
+    }
+
+    // ---------------- Modals & Selectors ----------------
+    function openModal(id) {
+      const m = document.getElementById(id);
+      m.classList.remove('hidden');
+      m.classList.add('flex');
+    }
+
+    function closeModal(id) {
+      const m = document.getElementById(id);
+      m.classList.add('hidden');
+      m.classList.remove('flex');
+    }
+
+    function openOodModal() { openModal('oodModal'); }
+
+    function openAddModal() {
+      populateAddFormOptions();
+      onNewSubclassChange();
+      openModal('addModal');
+    }
+
+    function populateAddFormOptions() {
+      if (!appState) return;
+      const unitSel = document.getElementById('newProdUnit');
+      unitSel.innerHTML = appState.storageUnits.map(u =>
+        `<option value="${escapeHtml(u.id)}">${escapeHtml(u.id)} (${escapeHtml(u.conditionLabel)}, ${u.currentTemp}°C)</option>`
+      ).join('');
+      const supSel = document.getElementById('newProdSupplier');
+      supSel.innerHTML = appState.suppliers.map(s =>
+        `<option value="${escapeHtml(s.name)}">${escapeHtml(s.name)} (lead ${s.leadTimeDays}h)</option>`
+      ).join('');
+    }
+
+    function onNewSubclassChange() {
+      const type = document.getElementById('newProdType').value;
+      const wrap = document.getElementById('newProdSpecialWrap');
+      const label = document.getElementById('newProdSpecialLabel');
+      const unitSel = document.getElementById('newProdUnit');
+      if (type === 'DairyProduct') {
+        wrap.classList.remove('hidden');
+        label.textContent = 'UHT (tahan suhu ruang)';
+        unitSel.value = 'CH-01';
+      } else if (type === 'MeatProduct') {
+        wrap.classList.remove('hidden');
+        label.textContent = 'Daging mentah (raw)';
+        unitSel.value = 'CH-01';
+      } else if (type === 'BakeryProduct') {
+        wrap.classList.remove('hidden');
+        label.textContent = 'Mengandung pengawet';
+        unitSel.value = 'RM-01';
+      } else if (type === 'FrozenProduct') {
+        wrap.classList.add('hidden');
+        unitSel.value = 'FZ-01';
+      } else {
+        wrap.classList.add('hidden');
+        unitSel.value = 'RM-01';
+      }
+    }
+
+    async function saveNewProduct() {
+      const name = document.getElementById('newProdName').value.trim();
+      const sku = document.getElementById('newProdSku').value.trim();
+      const batchCode = document.getElementById('newProdBatchCode').value.trim();
+      const subclass = document.getElementById('newProdType').value;
+      const stock = parseInt(document.getElementById('newProdStock').value, 10);
+      const unitCost = parseFloat(document.getElementById('newProdCost').value);
+      const price = parseFloat(document.getElementById('newProdPrice').value);
+      const daysLeft = parseInt(document.getElementById('newProdDays').value, 10);
+      const storageUnitId = document.getElementById('newProdUnit').value;
+      const supplierName = document.getElementById('newProdSupplier').value;
+      const specialFlag = document.getElementById('newProdSpecial').checked;
+
+      try {
+        appState = await apiRequest('/api/products', 'POST', {
+          name, sku, batchCode, subclass, stock, unitCost, price, daysLeft, storageUnitId, supplierName, specialFlag
+        });
+        document.getElementById('newProdName').value = '';
+        document.getElementById('newProdSku').value = '';
+        document.getElementById('newProdBatchCode').value = '';
+        closeModal('addModal');
+        renderAll();
+        showToast('Produk Ditambahkan', `Produk/batch baru ${name} (${subclass}) berhasil disimpan.`, true);
+      } catch (err) {
+        handleApiError(err);
+      }
+    }
+
+    // ---------------- Kasir Modal ----------------
+    function openKasirModal() {
+      populateKasirSelect();
+      document.getElementById('kasirReceiptBox').classList.add('hidden');
+      openModal('kasirModal');
+    }
+
+    function openKasirWithBatch(batchCode, sku) {
+      setKasirMode('SKU');
+      document.getElementById('kasirTargetSelect').value = sku;
+      document.getElementById('kasirReceiptBox').classList.add('hidden');
+      updateKasirPreview();
+      openModal('kasirModal');
+    }
+
+    function setKasirMode(mode) {
+      kasirMode = mode;
+      const skuBtn = document.getElementById('modeSkuBtn');
+      const batchBtn = document.getElementById('modeBatchBtn');
+      const label = document.getElementById('kasirSelectLabel');
+      if (mode === 'SKU') {
+        skuBtn.className = 'flex-1 py-2 rounded-lg font-semibold leaf-green text-white transition';
+        batchBtn.className = 'flex-1 py-2 rounded-lg font-semibold bg-slate-100 text-[#7F8C8D] transition';
+        label.textContent = 'Pilih SKU Produk (FEFO)';
+      } else {
+        batchBtn.className = 'flex-1 py-2 rounded-lg font-semibold leaf-green text-white transition';
+        skuBtn.className = 'flex-1 py-2 rounded-lg font-semibold bg-slate-100 text-[#7F8C8D] transition';
+        label.textContent = 'Pilih Batch Spesifik';
+      }
+      populateKasirSelect();
+    }
+
+    function populateKasirSelect() {
+      if (!appState) return;
+      const sel = document.getElementById('kasirTargetSelect');
+      const prev = sel.value;
+
+      if (kasirMode === 'SKU') {
+        const bySku = new Map();
+        for (const b of appState.batches) {
+          if (!bySku.has(b.sku)) {
+            bySku.set(b.sku, { sku: b.sku, name: b.name, totalQty: 0, sellableQty: 0 });
+          }
+          const agg = bySku.get(b.sku);
+          agg.totalQty += b.quantity;
+          if (b.sellable) agg.sellableQty += b.quantity;
+        }
+        sel.innerHTML = Array.from(bySku.values()).map(s =>
+          `<option value="${escapeHtml(s.sku)}">${escapeHtml(s.sku)} - ${escapeHtml(s.name)} (Layak: ${s.sellableQty} / Total: ${s.totalQty})</option>`
+        ).join('');
+      } else {
+        sel.innerHTML = appState.batches.map(b =>
+          `<option value="${escapeHtml(b.batchCode)}">${escapeHtml(b.batchCode)} - ${escapeHtml(b.name)} (Stok: ${b.quantity} | ${b.effectiveDaysLeft}h | ${escapeHtml(b.statusLabel)})</option>`
+        ).join('');
+      }
+
+      if (prev && Array.from(sel.options).some(o => o.value === prev)) {
+        sel.value = prev;
+      }
+      updateKasirPreview();
+    }
+
+    function updateKasirPreview() {
+      if (!appState) return;
+      const target = document.getElementById('kasirTargetSelect').value;
+      const qty = parseInt(document.getElementById('kasirQtyInput').value, 10) || 0;
+      const box = document.getElementById('kasirCalcBox');
+
+      if (kasirMode === 'BATCH') {
+        const b = appState.batches.find(x => x.batchCode === target);
+        if (!b) return;
+        const sub = b.basePrice * qty;
+        const total = b.finalPrice * qty;
+        const disc = sub - total;
+        const pct = Math.round((b.discountRate || 0) * 100);
+        box.innerHTML = `
+          <div class="flex justify-between"><span>Batch <strong>${escapeHtml(b.batchCode)}</strong> (${escapeHtml(b.statusLabel)}):</span><span>${formatRp(b.basePrice)} &times; ${qty}</span></div>
+          <div class="flex justify-between text-[#66B032]"><span>Diskon Efektif (${pct}%):</span><span>-${formatRp(disc)}</span></div>
+          <div class="flex justify-between font-bold text-[#2D3436] border-t border-[#DCEBD3] pt-1.5 text-sm"><span>Estimasi Total:</span><span>${formatRp(total)}</span></div>
+        `;
+      } else {
+        const batches = appState.batches
+          .filter(b => b.sku === target && b.sellable && b.quantity > 0)
+          .sort((a, b) => a.effectiveDaysLeft - b.effectiveDaysLeft
+            || a.expiryDate.localeCompare(b.expiryDate)
+            || a.batchCode.localeCompare(b.batchCode));
+        let rem = qty;
+        let sub = 0;
+        let total = 0;
+        const plan = [];
+        for (const b of batches) {
+          if (rem <= 0) break;
+          const take = Math.min(rem, b.quantity);
+          sub += b.basePrice * take;
+          total += b.finalPrice * take;
+          plan.push(`${b.batchCode}: ${take}x @ ${formatRp(b.finalPrice)}`);
+          rem -= take;
+        }
+        const avail = batches.reduce((s, b) => s + b.quantity, 0);
+        box.innerHTML = `
+          <div class="text-[11px] text-[#4E7D28] font-medium">${plan.length ? 'Rencana FEFO: ' + escapeHtml(plan.join(' → ')) : 'Tidak ada batch layak jual'}</div>
+          <div class="flex justify-between"><span>Stok layak jual (${escapeHtml(target)}):</span><span>${avail} unit</span></div>
+          <div class="flex justify-between text-[#66B032]"><span>Total Diskon:</span><span>-${formatRp(sub - total)}</span></div>
+          <div class="flex justify-between font-bold text-[#2D3436] border-t border-[#DCEBD3] pt-1.5 text-sm"><span>Estimasi Bayar:</span><span>${formatRp(total)}</span></div>
+        `;
+      }
+    }
+
+    async function executeSale() {
+      const target = document.getElementById('kasirTargetSelect').value;
+      const qty = parseInt(document.getElementById('kasirQtyInput').value, 10);
+      try {
+        const endpoint = kasirMode === 'SKU' ? '/api/sell' : '/api/sell-batch';
+        const payload = kasirMode === 'SKU' ? { sku: target, qty } : { batchCode: target, qty };
+        const res = await apiRequest(endpoint, 'POST', payload);
+        appState = res.state;
+        renderKasirReceipt([res.receipt]);
+        renderAll();
+      } catch (err) {
+        handleApiError(err);
+      }
+    }
+
+    function addToCart() {
+      if (!appState) return;
+      const target = document.getElementById('kasirTargetSelect').value;
+      const qty = parseInt(document.getElementById('kasirQtyInput').value, 10);
+      if (!target || Number.isNaN(qty) || qty <= 0) {
+        return showToast('InvalidDataException', 'Jumlah item keranjang minimal 1 unit.', false);
+      }
+      let label = target;
+      if (kasirMode === 'SKU') {
+        const b = appState.batches.find(x => x.sku === target);
+        if (b) label = `${b.name} (${target} FEFO)`;
+      } else {
+        const b = appState.batches.find(x => x.batchCode === target);
+        if (b) label = `${b.name} (Batch ${target})`;
+      }
+      const existing = kasirCart.find(i => i.mode === kasirMode && i.target === target);
+      if (existing) existing.qty += qty;
+      else kasirCart.push({ mode: kasirMode, target, qty, label });
+      renderCart();
+    }
+
+    function removeFromCart(idx) {
+      kasirCart.splice(idx, 1);
+      renderCart();
+    }
+
+    function renderCart() {
+      const box = document.getElementById('kasirCartBox');
+      const badge = document.getElementById('cartCountBadge');
+      const btn = document.getElementById('checkoutCartBtn');
+      badge.textContent = String(kasirCart.length);
+      if (kasirCart.length === 0) {
+        btn.classList.add('hidden');
+        box.innerHTML = 'Belum ada item di keranjang. Anda bisa langsung klik <strong>Bayar Langsung</strong> atau tambahkan beberapa produk ke keranjang.';
+        return;
+      }
+      btn.classList.remove('hidden');
+      box.innerHTML = kasirCart.map((item, i) => `
+        <div class="flex items-center justify-between bg-[#F9FBF9] border border-[#E5EFE0] rounded-lg px-2.5 py-1.5">
+          <span class="text-[#2D3436] font-medium">${escapeHtml(item.label)} &times; <strong>${item.qty}</strong></span>
+          <button onclick="removeFromCart(${i})" class="text-rose-500 hover:underline font-semibold">Hapus</button>
+        </div>
+      `).join('');
+    }
+
+    async function checkoutCart() {
+      try {
+        const res = await apiRequest('/api/sell-cart', 'POST', { items: kasirCart });
+        appState = res.state;
+        kasirCart = [];
+        renderCart();
+        renderKasirReceipt(res.receipts);
+        renderAll();
+        showToast('Checkout Berhasil', `${res.receipts.length} transaksi keranjang berhasil diproses.`, true);
+      } catch (err) {
+        handleApiError(err);
+      }
+    }
+
+    function renderKasirReceipt(receiptsList) {
+      const recBox = document.getElementById('kasirReceiptBox');
+      recBox.classList.remove('hidden');
+      recBox.innerHTML = receiptsList.map(receipt => `
+        <div class="space-y-1 ${receiptsList.length > 1 ? 'border-b border-slate-200 pb-2 mb-2 last:border-b-0 last:pb-0 last:mb-0' : ''}">
+          <div class="flex items-center justify-between">
+            <p class="font-bold text-[#4E7D28]">SaleReceipt #${escapeHtml(receipt.receiptNo)} Berhasil</p>
+            <button onclick="printReceipt('${escapeHtml(receipt.receiptNo)}')" class="text-[11px] font-semibold text-[#4E7D28] hover:underline">Cetak Struk</button>
+          </div>
+          ${receipt.lines.map(l => `
+            <div class="flex justify-between text-[11px]">
+              <span>${escapeHtml(l.batchCode)} &bull; ${escapeHtml(l.productName)} (${l.quantity}x)</span>
+              <span>${formatRp(l.subtotal)} (-${Math.round(l.discountRate * 100)}%)</span>
+            </div>
+          `).join('')}
+          <p class="font-bold text-[#2D3436] border-t border-slate-200 pt-1">Total Dibayar: ${formatRp(receipt.total)} (Hemat ${formatRp(receipt.totalDiscount)})</p>
+        </div>
+      `).join('');
+    }
+
+    function openReceiptHistoryModal() {
+      const box = document.getElementById('receiptHistoryBody');
+      const list = (appState && appState.receipts) ? appState.receipts : [];
+      box.innerHTML = list.length > 0
+        ? list.map(r => `
+          <div class="border border-[#E5EFE0] bg-[#F9FBF9] rounded-xl p-3.5 space-y-1.5">
+            <div class="flex items-center justify-between">
+              <strong class="text-[#4E7D28]">${escapeHtml(r.receiptNo)} &bull; ${escapeHtml(r.date)}</strong>
+              <button onclick="printReceipt('${escapeHtml(r.receiptNo)}')" class="text-[11px] font-semibold text-[#66B032] hover:underline">Cetak Struk</button>
+            </div>
+            ${r.lines.map(l => `
+              <div class="flex justify-between text-[11px] text-[#2D3436]">
+                <span>${escapeHtml(l.batchCode)} &bull; ${escapeHtml(l.productName)} (${l.quantity}x @ ${formatRp(l.finalPrice)})</span>
+                <span>${formatRp(l.subtotal)}</span>
+              </div>
+            `).join('')}
+            <div class="flex justify-between font-bold text-[#2D3436] border-t border-[#DCEBD3] pt-1">
+              <span>Total (${r.totalQuantity} unit)</span>
+              <span>${formatRp(r.total)} <span class="text-[#66B032] font-normal">(Hemat ${formatRp(r.totalDiscount)})</span></span>
+            </div>
+          </div>
+        `).join('')
+        : '<p class="text-[#7F8C8D] text-center py-6 bg-[#F9FBF9] rounded-xl">Belum ada riwayat transaksi pada sesi ini.</p>';
+      openModal('receiptHistoryModal');
+    }
+
+    function printReceipt(receiptNo) {
+      if (!appState) return;
+      const r = (appState.receipts || []).find(x => x.receiptNo === receiptNo);
+      if (!r) return;
+      const area = document.getElementById('printReceiptArea');
+      area.classList.remove('hidden');
+      area.innerHTML = `
+        <div style="font-family:monospace;max-width:340px;margin:0 auto;">
+          <h2 style="text-align:center;margin:0;">SmartFoodInventory</h2>
+          <p style="text-align:center;margin:4px 0 12px;">Struk Penjualan FEFO #${escapeHtml(r.receiptNo)} (${escapeHtml(r.date)})</p>
+          <hr/>
+          ${r.lines.map(l => `
+            <div style="display:flex;justify-content:space-between;margin:6px 0;">
+              <span>${escapeHtml(l.productName)} [${escapeHtml(l.batchCode)}] ${l.quantity}x</span>
+              <span>${formatRp(l.subtotal)}</span>
+            </div>
+          `).join('')}
+          <hr/>
+          <div style="display:flex;justify-content:space-between;font-weight:bold;margin-top:8px;">
+            <span>TOTAL BAYAR</span><span>${formatRp(r.total)}</span>
+          </div>
+          <div style="display:flex;justify-content:space-between;font-size:12px;">
+            <span>Total Hemat Diskon</span><span>${formatRp(r.totalDiscount)}</span>
+          </div>
+        </div>
+      `;
+      window.print();
+      area.classList.add('hidden');
+    }
+
+    function toggleQuickSupplier(force) {
+      const box = document.getElementById('quickSupplierBox');
+      if (typeof force === 'boolean') box.classList.toggle('hidden', !force);
+      else box.classList.toggle('hidden');
+    }
+
+    async function saveNewSupplier() {
+      const name = document.getElementById('newSupName').value.trim();
+      const leadTimeDays = parseInt(document.getElementById('newSupLead').value, 10);
+      if (Number.isNaN(leadTimeDays)) {
+        return showToast('InvalidDataException', 'Lead time pemasok wajib diisi angka.', false);
+      }
+      try {
+        appState = await apiRequest('/api/suppliers', 'POST', { name, leadTimeDays });
+        populateAddFormOptions();
+        document.getElementById('newProdSupplier').value = name;
+        document.getElementById('newSupName').value = '';
+        toggleQuickSupplier(false);
+        showToast('Pemasok Terdaftar', `Supplier "${name}" berhasil didaftarkan.`, true);
+      } catch (err) {
+        handleApiError(err);
+      }
+    }
+
+    // ---------------- Edit Batch Modal ----------------
+    function openEditModal(batchCode) {
+      if (!appState) return;
+      const b = appState.batches.find(x => x.batchCode === batchCode);
+      if (!b) return;
+      document.getElementById('editBatchCode').value = b.batchCode;
+      document.getElementById('editBatchTitle').textContent = `${b.name} (${b.batchCode})`;
+      document.getElementById('editBatchMeta').textContent = `SKU: ${b.sku} • Pokok: ${formatRp(b.unitCost)} • Stok: ${b.quantity} • Status: ${b.statusLabel}`;
+      document.getElementById('editBatchSubclass').value = b.subclass;
+      document.getElementById('editBatchPrice').value = b.basePrice;
+      const unitSel = document.getElementById('editBatchUnit');
+      unitSel.innerHTML = appState.storageUnits.map(u =>
+        `<option value="${escapeHtml(u.id)}">${escapeHtml(u.id)} (${escapeHtml(u.conditionLabel)}, ${u.currentTemp}°C)</option>`
+      ).join('');
+      unitSel.value = b.storageUnitId;
+      openModal('editBatchModal');
+    }
+
+    async function saveBatchEdit() {
+      const batchCode = document.getElementById('editBatchCode').value;
+      const basePrice = parseFloat(document.getElementById('editBatchPrice').value);
+      const storageUnitId = document.getElementById('editBatchUnit').value;
+      if (Number.isNaN(basePrice)) {
+        return showToast('InvalidDataException', 'Masukkan harga jual dasar yang valid.', false);
+      }
+      try {
+        appState = await apiRequest('/api/batch-update', 'POST', { batchCode, basePrice, storageUnitId });
+        closeModal('editBatchModal');
+        renderAll();
+        showToast('Batch Diperbarui', `Batch ${batchCode} diperbarui (Unit: ${storageUnitId}, Harga dasar: ${formatRp(basePrice)}).`, true);
+      } catch (err) {
+        handleApiError(err);
+      }
+    }
+
+    function confirmDeleteBatch(batchCode, name) {
+      openConfirm(
+        'Hapus Batch Produk?',
+        `Batch ${batchCode} (${name}) akan dihapus dari daftar inventaris aktif.`,
+        () => deleteBatch(batchCode)
+      );
+    }
+
+    async function deleteBatch(batchCode) {
+      try {
+        appState = await apiRequest('/api/batch-delete', 'POST', { batchCode });
+        renderAll();
+        showToast('Batch Dihapus', `Batch ${batchCode} berhasil dihapus dari inventaris.`, true);
+      } catch (err) {
+        handleApiError(err);
+      }
+    }
+
+    // ---------------- Storage Modal ----------------
+    function openStorageModal() {
+      renderStorageUnits();
+      openModal('storageModal');
+    }
+
+    function renderStorageUnits() {
+      if (!appState) return;
+      const box = document.getElementById('storageUnitsBody');
+      box.innerHTML = appState.storageUnits.map(u => `
+        <div class="flex items-center justify-between gap-3 p-3 rounded-xl border ${u.withinRange ? 'bg-[#F9FBF9] border-[#DCEBD3]' : 'bg-rose-50/60 border-rose-200'}">
+          <div>
+            <p class="font-bold text-[#2D3436]">${escapeHtml(u.id)} &bull; ${escapeHtml(u.conditionLabel)}</p>
+            <p class="text-[11px] text-[#7F8C8D]">Ideal: ${u.minTemp}°C s/d ${u.maxTemp}°C &bull; Status: <strong class="${u.withinRange ? 'text-[#4E7D28]' : 'text-rose-600'}">${u.withinRange ? 'NORMAL' : 'ABNORMAL'}</strong></p>
+          </div>
+          <div class="flex items-center gap-1.5">
+            <input id="tempInput_${escapeHtml(u.id)}" type="number" step="0.5" value="${u.currentTemp}" class="w-20 border border-slate-200 rounded-lg px-2 py-1.5 text-right font-bold bg-white" />
+            <span class="text-[#7F8C8D]">°C</span>
+            <button onclick="updateUnitTemp('${escapeHtml(u.id)}')" class="leaf-green leaf-green-hover text-white font-semibold px-3 py-1.5 rounded-lg">Ubah</button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    async function updateUnitTemp(unitId) {
+      const val = parseFloat(document.getElementById(`tempInput_${unitId}`).value);
+      if (Number.isNaN(val)) {
+        return showToast('InvalidDataException', 'Masukkan angka suhu yang valid.', false);
+      }
+      try {
+        appState = await apiRequest('/api/storage-temp', 'POST', { unitId, temperature: val });
+        renderStorageUnits();
+        renderAll();
+        showToast('Suhu Diperbarui', `Unit ${unitId} diset ke ${val}°C. Umur efektif dan diskon dihitung ulang.`, true);
+      } catch (err) {
+        handleApiError(err);
+      }
+    }
+
+    async function saveNewStorageUnit() {
+      const id = document.getElementById('newUnitId').value.trim();
+      const condition = document.getElementById('newUnitCond').value;
+      const temperature = parseFloat(document.getElementById('newUnitTemp').value);
+      if (Number.isNaN(temperature)) {
+        return showToast('InvalidDataException', 'Masukkan suhu awal unit yang valid.', false);
+      }
+      try {
+        appState = await apiRequest('/api/storage-units', 'POST', { id, condition, temperature });
+        document.getElementById('newUnitId').value = '';
+        renderStorageUnits();
+        renderAll();
+        showToast('Unit Ditambahkan', `StorageUnit ${id.toUpperCase()} (${condition}) berhasil dibuat.`, true);
+      } catch (err) {
+        handleApiError(err);
+      }
+    }
+
+    function renderAll() {
+      renderProducts();
+      renderOverviewAndReports();
+      populateKasirSelect();
+    }
+
+    loadInitialState();
+  </script>
+</body>
+</html>

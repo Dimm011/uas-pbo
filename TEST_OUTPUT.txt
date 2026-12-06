@@ -1,0 +1,21 @@
+HASIL PENGUJIAN SMART FOOD INVENTORY
+----------------------------------------------------------------------------------------------------
+[PASS] T01 Klasifikasi status kesegaran (Segar/Mendekati/Kritis/Kedaluwarsa)
+[PASS] T02 Kondisi penyimpanan buruk memangkas umur efektif
+[PASS] T03 Polimorfisme: kategori berbeda -> aturan berbeda
+[PASS] T04 Prioritas penjualan: skor tertinggi di depan, expired dikeluarkan
+[PASS] T05 Produk segar tidak mendapat diskon
+[PASS] T06 Diskon dinamis membesar saat mendekati kedaluwarsa (monoton)
+[PASS] T07 Harga diskon tidak pernah di bawah batas 60% harga pokok
+[PASS] T08 Strategi diskon dapat ditukar saat runtime (Strategy Pattern)
+[PASS] T09 Penjualan FEFO lintas batch & stok berkurang benar
+[PASS] T10 Stok tidak cukup -> InsufficientStockException & stok tak berubah
+[PASS] T11 Menjual batch kedaluwarsa -> ExpiredProductException
+[PASS] T12 Validasi data: qty negatif / harga jual < pokok -> InvalidDataException
+[PASS] T13 Rekomendasi pengadaan ulang saat stok di bawah titik pesan
+[PASS] T14 Tidak ada rekomendasi saat stok cukup
+[PASS] T15 Kerugian kedaluwarsa = qty x harga pokok
+[PASS] T16 Kerugian berisiko (proyeksi sell-through) & efek mitigasi diskon
+[PASS] T17 Simulasi waktu + pembuangan stok kedaluwarsa tercatat sebagai kerugian riil
+----------------------------------------------------------------------------------------------------
+Total: 17 skenario | Lulus: 17 | Gagal: 0
