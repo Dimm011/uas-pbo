@@ -31,10 +31,6 @@ public class Main {
     private static final BufferedReader IN = new BufferedReader(new InputStreamReader(System.in));
 
     public static void main(String[] args) throws IOException {
-        if (args.length > 0 && (args[0].equalsIgnoreCase("desktop") || args[0].equalsIgnoreCase("gui"))) {
-            smartfood.ui.SmartFoodDesktopApp.main(new String[0]);
-            return;
-        }
         if (args.length > 0 && args[0].equalsIgnoreCase("web")) {
             smartfood.web.SmartFoodWebApp.main(new String[0]);
             return;

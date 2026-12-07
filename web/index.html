@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="id" class="scroll-smooth">
+
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -14,11 +15,26 @@
       background-color: #FFFFFF;
       color: #2D3436;
     }
-    .leaf-green { background-color: #66B032; }
-    .leaf-green-hover:hover { background-color: #589B29; }
-    .text-leaf-green { color: #66B032; }
-    .border-leaf-green { border-color: #66B032; }
-    .forest-green { background-color: #4E7D28; }
+
+    .leaf-green {
+      background-color: #66B032;
+    }
+
+    .leaf-green-hover:hover {
+      background-color: #589B29;
+    }
+
+    .text-leaf-green {
+      color: #66B032;
+    }
+
+    .border-leaf-green {
+      border-color: #66B032;
+    }
+
+    .forest-green {
+      background-color: #4E7D28;
+    }
 
     /* Decorative section divider — 🌿 — */
     .ornament-line {
@@ -27,6 +43,7 @@
       justify-content: center;
       gap: 10px;
     }
+
     .ornament-line::before,
     .ornament-line::after {
       content: '';
@@ -40,6 +57,7 @@
     .filter-track {
       position: relative;
     }
+
     .filter-track::before {
       content: '';
       position: absolute;
@@ -55,6 +73,7 @@
       border: 1px solid #EEF2EC;
       transition: all 0.25s ease;
     }
+
     .product-card:hover {
       border-color: #66B032;
       transform: translateY(-4px);
@@ -62,28 +81,53 @@
     }
 
     /* Custom subtle scrollbar */
-    ::-webkit-scrollbar { width: 6px; height: 6px; }
-    ::-webkit-scrollbar-track { background: #F9FBF9; }
-    ::-webkit-scrollbar-thumb { background: #C8D6C3; border-radius: 9999px; }
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+
+    ::-webkit-scrollbar-track {
+      background: #F9FBF9;
+    }
+
+    ::-webkit-scrollbar-thumb {
+      background: #C8D6C3;
+      border-radius: 9999px;
+    }
 
     /* Print receipt styling */
     @media print {
-      body * { visibility: hidden !important; }
-      #printReceiptArea, #printReceiptArea * { visibility: visible !important; }
+      body * {
+        visibility: hidden !important;
+      }
+
+      #printReceiptArea,
+      #printReceiptArea * {
+        visibility: visible !important;
+      }
+
       #printReceiptArea {
         position: fixed !important;
-        left: 0; top: 0; width: 100%; padding: 24px;
-        background: #FFFFFF; color: #000000;
+        left: 0;
+        top: 0;
+        width: 100%;
+        padding: 24px;
+        background: #FFFFFF;
+        color: #000000;
       }
     }
   </style>
 </head>
+
 <body class="overflow-x-hidden antialiased selection:bg-[#66B032]/20 selection:text-[#2D3436]">
 
   <!-- Floating Exception Toast (smartfood.exception.*) -->
-  <div id="exceptionToast" class="fixed bottom-5 right-5 z-50 hidden max-w-sm bg-white border-l-4 border-rose-500 shadow-2xl rounded-xl p-4 border border-slate-100">
+  <div id="exceptionToast"
+    class="fixed bottom-5 right-5 z-50 hidden max-w-sm bg-white border-l-4 border-rose-500 shadow-2xl rounded-xl p-4 border border-slate-100">
     <div class="flex items-start gap-3">
-      <div id="toastBadge" class="w-8 h-8 rounded-full bg-rose-50 text-rose-600 flex items-center justify-center shrink-0 font-bold text-xs">!</div>
+      <div id="toastBadge"
+        class="w-8 h-8 rounded-full bg-rose-50 text-rose-600 flex items-center justify-center shrink-0 font-bold text-xs">
+        !</div>
       <div>
         <p id="toastTitle" class="text-xs font-bold text-rose-600">InventoryException</p>
         <p id="toastMsg" class="text-xs text-[#7F8C8D] mt-0.5 leading-snug"></p>
@@ -98,7 +142,8 @@
     <!-- Large Organic Curved Green Shape on Right -->
     <div class="hidden lg:block absolute top-0 right-0 w-[56%] h-[530px] pointer-events-none z-0">
       <svg viewBox="0 0 800 620" fill="none" preserveAspectRatio="none" class="w-full h-full">
-        <path d="M90,0 L800,0 L800,590 C650,625 540,515 410,475 C255,425 225,315 145,215 C85,140 60,55 90,0 Z" fill="#6CB33F"/>
+        <path d="M90,0 L800,0 L800,590 C650,625 540,515 410,475 C255,425 225,315 145,215 C85,140 60,55 90,0 Z"
+          fill="#6CB33F" />
       </svg>
     </div>
 
@@ -108,63 +153,80 @@
       <a href="#" class="flex items-center gap-2.5">
         <div class="w-10 h-10 rounded-full bg-[#F4F9F1] border border-[#DCEBD3] flex items-center justify-center">
           <svg class="w-6 h-6" viewBox="0 0 36 36" fill="none">
-            <path d="M18 10C18 6 22 4 25 5C25 8 22 11 18 10Z" fill="#66B032"/>
-            <path d="M18 11C13 11 9 14.5 9 20.5C9 26.5 13.5 31 18 31C22.5 31 27 26.5 27 20.5C27 14.5 23 11 18 11Z" fill="#E74C3C"/>
-            <path d="M14 14C12 15.5 11.5 18 12 20" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round"/>
+            <path d="M18 10C18 6 22 4 25 5C25 8 22 11 18 10Z" fill="#66B032" />
+            <path d="M18 11C13 11 9 14.5 9 20.5C9 26.5 13.5 31 18 31C22.5 31 27 26.5 27 20.5C27 14.5 23 11 18 11Z"
+              fill="#E74C3C" />
+            <path d="M14 14C12 15.5 11.5 18 12 20" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round" />
           </svg>
         </div>
         <div>
-          <span class="block font-bold text-base leading-none text-[#2D3436]">Smart<span class="text-[#66B032]">Food</span></span>
+          <span class="block font-bold text-base leading-none text-[#2D3436]">Smart<span
+              class="text-[#66B032]">Food</span></span>
           <span class="text-[10px] font-medium text-[#7F8C8D] tracking-wide">Java OOD Web App</span>
         </div>
       </a>
 
-      <!-- Center Nav Links (White over green area on desktop) -->
-      <nav class="hidden md:flex items-center gap-6 text-xs font-medium lg:text-white text-[#2D3436]">
-        <a href="#overview" class="hover:opacity-80 transition">Home</a>
-        <a href="#products" class="hover:opacity-80 transition">Products</a>
-        <button onclick="openKasirModal()" class="hover:opacity-80 transition">Kasir</button>
-        <button onclick="openStorageModal()" class="hover:opacity-80 transition">Storage</button>
-        <a href="#reports" class="hover:opacity-80 transition">Reports</a>
-        <button onclick="openReceiptHistoryModal()" class="hover:opacity-80 transition">Riwayat</button>
-        <button onclick="openOodModal()" class="hover:opacity-80 transition">OOD Map</button>
+      <!-- Center Nav Links (High-contrast pill over split white/green hero) -->
+      <nav
+        class="hidden md:flex items-center gap-6 text-xs font-medium text-[#2D3436] bg-white/95 backdrop-blur-sm border border-[#DCEBD3] shadow-sm px-5 py-2 rounded-full">
+        <a href="#overview" class="hover:text-[#66B032] transition">Home</a>
+        <a href="#products" class="hover:text-[#66B032] transition">Products</a>
+        <button onclick="openKasirModal()" class="hover:text-[#66B032] transition">Kasir</button>
+        <button onclick="openStorageModal()" class="hover:text-[#66B032] transition">Storage</button>
+        <a href="#reports" class="hover:text-[#66B032] transition">Reports</a>
+        <button onclick="openReceiptHistoryModal()" class="hover:text-[#66B032] transition">Riwayat</button>
+        <button onclick="openOodModal()" class="hover:text-[#66B032] transition">OOD Map</button>
       </nav>
 
       <!-- Right Action Pill + Mobile Hamburger -->
       <div class="flex items-center gap-2">
-        <span id="simDateBadge" class="hidden sm:inline-flex items-center gap-1.5 text-[11px] font-semibold px-3 py-1.5 rounded-full bg-[#F4F9F1] lg:bg-white/20 text-[#4E7D28] lg:text-white">
+        <span id="simDateBadge"
+          class="hidden sm:inline-flex items-center gap-1.5 text-[11px] font-semibold px-3 py-1.5 rounded-full bg-[#F4F9F1] lg:bg-white/20 text-[#4E7D28] lg:text-white">
           <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
           <span id="simDateText">02 Des 2026</span>
         </span>
-        <button onclick="openAddModal()" class="bg-white text-[#66B032] border border-[#DCEBD3] lg:border-white hover:bg-[#F9FBF9] text-xs font-semibold px-3.5 sm:px-4 py-2 rounded-full shadow-sm transition">
+        <button onclick="openAddModal()"
+          class="bg-white text-[#66B032] border border-[#DCEBD3] lg:border-white hover:bg-[#F9FBF9] text-xs font-semibold px-3.5 sm:px-4 py-2 rounded-full shadow-sm transition">
           + Tambah Produk
         </button>
-        <button onclick="toggleMobileNav()" aria-label="Menu" class="md:hidden w-9 h-9 rounded-full bg-[#F4F9F1] border border-[#DCEBD3] text-[#4E7D28] flex items-center justify-center">
-          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/></svg>
+        <button onclick="toggleMobileNav()" aria-label="Menu"
+          class="md:hidden w-9 h-9 rounded-full bg-[#F4F9F1] border border-[#DCEBD3] text-[#4E7D28] flex items-center justify-center">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
         </button>
       </div>
     </header>
 
     <!-- Mobile Navigation Drawer -->
     <div id="mobileNavDrawer" class="hidden md:hidden relative z-30 max-w-6xl mx-auto px-4 pb-3">
-      <div class="bg-white border border-[#DCEBD3] rounded-xl p-3 shadow-lg grid grid-cols-3 gap-2 text-xs font-semibold text-[#2D3436]">
-        <a href="#overview" onclick="toggleMobileNav(false)" class="px-3 py-2 rounded-lg bg-[#F9FBF9] text-center">Home</a>
-        <a href="#products" onclick="toggleMobileNav(false)" class="px-3 py-2 rounded-lg bg-[#F9FBF9] text-center">Products</a>
-        <button onclick="toggleMobileNav(false); openKasirModal()" class="px-3 py-2 rounded-lg bg-[#F9FBF9]">Kasir</button>
-        <button onclick="toggleMobileNav(false); openStorageModal()" class="px-3 py-2 rounded-lg bg-[#F9FBF9]">Storage</button>
-        <a href="#reports" onclick="toggleMobileNav(false)" class="px-3 py-2 rounded-lg bg-[#F9FBF9] text-center">Reports</a>
-        <button onclick="toggleMobileNav(false); openReceiptHistoryModal()" class="px-3 py-2 rounded-lg bg-[#F9FBF9]">Riwayat</button>
-        <button onclick="toggleMobileNav(false); openOodModal()" class="col-span-3 px-3 py-2 rounded-lg bg-[#F4F9F1] text-[#4E7D28]">Arsitektur OOD Map</button>
+      <div
+        class="bg-white border border-[#DCEBD3] rounded-xl p-3 shadow-lg grid grid-cols-3 gap-2 text-xs font-semibold text-[#2D3436]">
+        <a href="#overview" onclick="toggleMobileNav(false)"
+          class="px-3 py-2 rounded-lg bg-[#F9FBF9] text-center">Home</a>
+        <a href="#products" onclick="toggleMobileNav(false)"
+          class="px-3 py-2 rounded-lg bg-[#F9FBF9] text-center">Products</a>
+        <button onclick="toggleMobileNav(false); openKasirModal()"
+          class="px-3 py-2 rounded-lg bg-[#F9FBF9]">Kasir</button>
+        <button onclick="toggleMobileNav(false); openStorageModal()"
+          class="px-3 py-2 rounded-lg bg-[#F9FBF9]">Storage</button>
+        <a href="#reports" onclick="toggleMobileNav(false)"
+          class="px-3 py-2 rounded-lg bg-[#F9FBF9] text-center">Reports</a>
+        <button onclick="toggleMobileNav(false); openReceiptHistoryModal()"
+          class="px-3 py-2 rounded-lg bg-[#F9FBF9]">Riwayat</button>
+        <button onclick="toggleMobileNav(false); openOodModal()"
+          class="col-span-3 px-3 py-2 rounded-lg bg-[#F4F9F1] text-[#4E7D28]">Arsitektur OOD Map</button>
       </div>
     </div>
 
     <!-- Hero Main Content -->
-    <div class="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 pt-6 lg:pt-10 pb-8 grid grid-cols-1 lg:grid-cols-12 items-center gap-8">
+    <div
+      class="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 pt-6 lg:pt-10 pb-8 grid grid-cols-1 lg:grid-cols-12 items-center gap-8">
       <!-- Left Text Column -->
       <div class="lg:col-span-6 space-y-3 text-center lg:text-left">
         <p class="text-sm sm:text-base font-medium text-[#66B032]">FEFO &amp; Up to 80% Dynamic Discount</p>
         <h1 class="text-3xl sm:text-4xl lg:text-[42px] font-bold text-[#2D3436] leading-tight">
-          SmartFood<br/>Inventory System
+          SmartFood<br />Inventory System
         </h1>
         <p class="text-xs sm:text-sm text-[#7F8C8D] max-w-md mx-auto lg:mx-0">
           Aplikasi Web Java OOD untuk Stok Batch, Suhu Penyimpanan, Prioritas FEFO &amp; Strategi Diskon Pangan
@@ -175,34 +237,42 @@
       <div class="lg:col-span-6 relative flex flex-col items-center justify-center">
         <!-- Day Stepper Circular Controls (Reset & +1 Hari) -->
         <div class="flex items-center gap-2.5 mb-3 lg:mb-0 lg:absolute lg:top-0 lg:right-4 z-20">
-          <button onclick="confirmReset()" title="Reset Simulasi ke Data Awal" class="w-9 h-9 rounded-full bg-[#66B032] lg:bg-white/25 hover:bg-white hover:text-[#66B032] text-white flex items-center justify-center transition shadow-sm">
-            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.3" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/></svg>
+          <button onclick="confirmReset()" title="Reset Simulasi ke Data Awal"
+            class="w-9 h-9 rounded-full bg-[#66B032] lg:bg-white/25 hover:bg-white hover:text-[#66B032] text-white flex items-center justify-center transition shadow-sm">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.3" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round"
+                d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+            </svg>
           </button>
-          <button onclick="stepDay(1)" title="Maju +1 Hari Simulasi" class="w-9 h-9 rounded-full bg-[#66B032] lg:bg-white hover:scale-105 text-white lg:text-[#66B032] flex items-center justify-center transition shadow-sm">
-            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+          <button onclick="stepDay(1)" title="Maju +1 Hari Simulasi"
+            class="w-9 h-9 rounded-full bg-[#66B032] lg:bg-white hover:scale-105 text-white lg:text-[#66B032] flex items-center justify-center transition shadow-sm">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+            </svg>
           </button>
         </div>
 
         <!-- Crisp Custom SVG Grocer & Fresh Produce Basket -->
         <svg class="w-64 sm:w-80 h-auto drop-shadow-md" viewBox="0 0 340 290" fill="none">
-          <circle cx="170" cy="150" r="115" fill="#FFFFFF" fill-opacity="0.16"/>
-          <path d="M95 265C95 215 128 190 170 190C212 190 245 215 245 265" fill="#FFFFFF"/>
-          <path d="M125 195H215L223 265H117L125 195Z" fill="#E74C3C"/>
-          <path d="M135 195V175M205 195V175" stroke="#E74C3C" stroke-width="7" stroke-linecap="round"/>
-          <circle cx="170" cy="142" r="32" fill="#FCD5B5"/>
-          <path d="M158 148C162 154 178 154 182 148" stroke="#2D3436" stroke-width="2.5" stroke-linecap="round"/>
-          <circle cx="159" cy="136" r="2.8" fill="#2D3436"/>
-          <circle cx="181" cy="136" r="2.8" fill="#2D3436"/>
-          <path d="M138 116C130 100 144 82 160 86C166 76 184 76 190 86C206 82 220 100 212 116H138Z" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="2"/>
-          <rect x="142" y="112" width="66" height="12" rx="4" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1.5"/>
-          <ellipse cx="170" cy="215" rx="68" ry="18" fill="#66B032"/>
-          <circle cx="142" cy="204" r="16" fill="#E74C3C"/>
-          <circle cx="172" cy="200" r="18" fill="#F39C12"/>
-          <circle cx="200" cy="205" r="15" fill="#27AE60"/>
-          <path d="M128 196C118 182 135 174 146 188" fill="#82CC4E"/>
-          <path d="M210 196C222 182 206 172 194 188" fill="#82CC4E"/>
-          <path d="M112 216C116 248 140 264 170 264C200 264 224 248 228 216H112Z" fill="#CBD5E1"/>
-          <path d="M112 216H228" stroke="#94A3B8" stroke-width="3"/>
+          <circle cx="170" cy="150" r="115" fill="#FFFFFF" fill-opacity="0.16" />
+          <path d="M95 265C95 215 128 190 170 190C212 190 245 215 245 265" fill="#FFFFFF" />
+          <path d="M125 195H215L223 265H117L125 195Z" fill="#E74C3C" />
+          <path d="M135 195V175M205 195V175" stroke="#E74C3C" stroke-width="7" stroke-linecap="round" />
+          <circle cx="170" cy="142" r="32" fill="#FCD5B5" />
+          <path d="M158 148C162 154 178 154 182 148" stroke="#2D3436" stroke-width="2.5" stroke-linecap="round" />
+          <circle cx="159" cy="136" r="2.8" fill="#2D3436" />
+          <circle cx="181" cy="136" r="2.8" fill="#2D3436" />
+          <path d="M138 116C130 100 144 82 160 86C166 76 184 76 190 86C206 82 220 100 212 116H138Z" fill="#FFFFFF"
+            stroke="#E2E8F0" stroke-width="2" />
+          <rect x="142" y="112" width="66" height="12" rx="4" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1.5" />
+          <ellipse cx="170" cy="215" rx="68" ry="18" fill="#66B032" />
+          <circle cx="142" cy="204" r="16" fill="#E74C3C" />
+          <circle cx="172" cy="200" r="18" fill="#F39C12" />
+          <circle cx="200" cy="205" r="15" fill="#27AE60" />
+          <path d="M128 196C118 182 135 174 146 188" fill="#82CC4E" />
+          <path d="M210 196C222 182 206 172 194 188" fill="#82CC4E" />
+          <path d="M112 216C116 248 140 264 170 264C200 264 224 248 228 216H112Z" fill="#CBD5E1" />
+          <path d="M112 216H228" stroke="#94A3B8" stroke-width="3" />
         </svg>
       </div>
     </div>
@@ -210,12 +280,12 @@
     <!-- Bottom-Left Decorative Fruits & Leaves SVG Cluster -->
     <div class="hidden sm:block absolute bottom-4 left-0 w-44 pointer-events-none z-10">
       <svg viewBox="0 0 180 140" fill="none">
-        <path d="M10 120C5 85 32 62 58 76C45 98 30 112 10 120Z" fill="#66B032"/>
-        <path d="M35 128C42 92 75 82 95 102C74 118 55 125 35 128Z" fill="#82CC4E"/>
-        <path d="M48 125A34 34 0 0 1 112 125Z" fill="#E74C3C"/>
-        <path d="M44 125A38 38 0 0 1 116 125" stroke="#4E7D28" stroke-width="4"/>
-        <circle cx="126" cy="116" r="14" fill="#F39C12"/>
-        <circle cx="28" cy="118" r="10" fill="#E74C3C"/>
+        <path d="M10 120C5 85 32 62 58 76C45 98 30 112 10 120Z" fill="#66B032" />
+        <path d="M35 128C42 92 75 82 95 102C74 118 55 125 35 128Z" fill="#82CC4E" />
+        <path d="M48 125A34 34 0 0 1 112 125Z" fill="#E74C3C" />
+        <path d="M44 125A38 38 0 0 1 116 125" stroke="#4E7D28" stroke-width="4" />
+        <circle cx="126" cy="116" r="14" fill="#F39C12" />
+        <circle cx="28" cy="118" r="10" fill="#E74C3C" />
       </svg>
     </div>
 
@@ -223,11 +293,13 @@
          2. OVERLAPPING FLOATING ACTION BAR (3 CLEAN COLUMNS)
     ========================================================== -->
     <div class="relative z-20 max-w-4xl mx-auto px-4 sm:px-6 mt-2 lg:-mt-2">
-      <div class="bg-white rounded-xl shadow-[0_12px_35px_rgba(45,52,54,0.09)] border border-slate-100 p-2.5 grid grid-cols-1 md:grid-cols-12 items-center gap-2">
+      <div
+        class="bg-white rounded-xl shadow-[0_12px_35px_rgba(45,52,54,0.09)] border border-slate-100 p-2.5 grid grid-cols-1 md:grid-cols-12 items-center gap-2">
         <!-- Column 1: Kategori Produk -->
         <div class="md:col-span-4 px-3 py-1.5 md:border-r border-slate-100">
           <label class="block text-[10px] font-bold uppercase tracking-wider text-[#7F8C8D]">Kategori Produk</label>
-          <select id="heroCategorySelect" onchange="syncFilterFromHero(this.value)" class="w-full text-xs font-semibold text-[#2D3436] bg-transparent focus:outline-none mt-0.5 cursor-pointer">
+          <select id="heroCategorySelect" onchange="syncFilterFromHero(this.value)"
+            class="w-full text-xs font-semibold text-[#2D3436] bg-transparent focus:outline-none mt-0.5 cursor-pointer">
             <option value="ALL">All Subclasses</option>
             <option value="DairyProduct">DairyProduct</option>
             <option value="BakeryProduct">BakeryProduct</option>
@@ -239,8 +311,10 @@
 
         <!-- Column 2: Discount Strategy -->
         <div class="md:col-span-4 px-3 py-1.5">
-          <label class="block text-[10px] font-bold uppercase tracking-wider text-[#7F8C8D]">Discount Strategy (Java)</label>
-          <select id="heroStrategySelect" onchange="changeGlobalStrategy(this.value)" class="w-full text-xs font-semibold text-[#2D3436] bg-transparent focus:outline-none mt-0.5 cursor-pointer">
+          <label class="block text-[10px] font-bold uppercase tracking-wider text-[#7F8C8D]">Discount Strategy
+            (Java)</label>
+          <select id="heroStrategySelect" onchange="changeGlobalStrategy(this.value)"
+            class="w-full text-xs font-semibold text-[#2D3436] bg-transparent focus:outline-none mt-0.5 cursor-pointer">
             <option value="DYNAMIC">DynamicDiscountStrategy</option>
             <option value="AGGRESSIVE">AggressiveDiscountStrategy</option>
             <option value="NO_DISCOUNT">NoDiscountStrategy</option>
@@ -249,7 +323,8 @@
 
         <!-- Column 3: +1 Hari Simulasi Button -->
         <div class="md:col-span-4">
-          <button onclick="stepDay(1)" class="w-full leaf-green leaf-green-hover active:scale-[0.99] text-white text-xs font-semibold py-3.5 px-4 rounded-lg transition shadow-sm">
+          <button onclick="stepDay(1)"
+            class="w-full leaf-green leaf-green-hover active:scale-[0.99] text-white text-xs font-semibold py-3.5 px-4 rounded-lg transition shadow-sm">
             + 1 HARI SIMULASI
           </button>
         </div>
@@ -260,19 +335,23 @@
   <!-- =========================================================
        3. SECTION 2 — INVENTORY OVERVIEW (2-COLUMN LAYOUT)
   ========================================================== -->
-  <section id="overview" class="py-12 max-w-5xl mx-auto px-4 sm:px-6">
-    <div class="text-center space-y-1.5 mb-10">
+  <section id="overview" class="py-10 max-w-6xl mx-auto px-4 sm:px-6">
+    <div class="text-center space-y-1.5 mb-8">
       <h2 class="text-2xl font-bold text-[#2D3436]">Inventory Overview</h2>
       <div class="ornament-line text-sm">🌿</div>
-      <p class="text-xs text-[#7F8C8D]">Status kesegaran, penalti suhu <span class="font-medium text-[#2D3436]">StorageUnit</span>, dan metrik langsung dari Java <span class="font-medium text-[#2D3436]">InventoryManager</span></p>
+      <p class="text-xs text-[#7F8C8D]">Status kesegaran, penalti suhu <span
+          class="font-medium text-[#2D3436]">StorageUnit</span>, dan metrik langsung dari Java <span
+          class="font-medium text-[#2D3436]">InventoryManager</span></p>
     </div>
 
-    <div class="grid grid-cols-1 md:grid-cols-12 items-center gap-8">
+    <div class="grid grid-cols-1 md:grid-cols-12 items-stretch gap-6 lg:gap-8">
       <!-- Left Column: Title, 3 Compact Metric Pills, Alerts, Buttons -->
-      <div class="md:col-span-6 space-y-4">
+      <div class="md:col-span-6 space-y-4 flex flex-col justify-between">
         <h3 class="text-lg font-bold text-[#2D3436] flex items-center justify-between gap-2 flex-wrap">
           <span class="flex items-center gap-2"><span>SmartFood OOD System</span><span>🌿</span></span>
-          <span id="dbStatusBadge" class="text-[10px] font-semibold px-2.5 py-1 rounded-full bg-[#F4F9F1] text-[#4E7D28] border border-[#DCEBD3]">Memeriksa DB...</span>
+          <span id="dbStatusBadge"
+            class="text-[10px] font-semibold px-2.5 py-1 rounded-full bg-[#F4F9F1] text-[#4E7D28] border border-[#DCEBD3]">Memeriksa
+            DB...</span>
         </h3>
 
         <!-- 3 Compact Metric Pills -->
@@ -292,42 +371,89 @@
         </div>
 
         <!-- Live Alerts Box from manager.alerts() -->
-        <div id="alertsBox" class="bg-amber-50/70 border border-amber-200/80 rounded-xl p-3 text-[11px] space-y-1 max-h-28 overflow-y-auto">
+        <div id="alertsBox"
+          class="bg-amber-50/70 border border-amber-200/80 rounded-xl p-3 text-[11px] space-y-1 max-h-28 overflow-y-auto">
           <p class="font-semibold text-amber-800">Memuat peringatan sistem...</p>
         </div>
 
         <!-- Action Buttons -->
         <div class="flex flex-wrap items-center gap-2.5 pt-1">
-          <button onclick="openKasirModal()" class="leaf-green leaf-green-hover text-white text-xs font-semibold px-4 py-2.5 rounded-md transition inline-flex items-center gap-2">
+          <button onclick="openKasirModal()"
+            class="leaf-green leaf-green-hover text-white text-xs font-semibold px-4 py-2.5 rounded-md transition inline-flex items-center gap-2">
             <span>BUKA KASIR</span>
             <span>&rarr;</span>
           </button>
-          <button onclick="openStorageModal()" class="bg-[#F4F9F1] hover:bg-[#E5EFE0] text-[#4E7D28] border border-[#DCEBD3] text-xs font-semibold px-4 py-2.5 rounded-md transition inline-flex items-center gap-1.5">
+          <button onclick="openStorageModal()"
+            class="bg-[#F4F9F1] hover:bg-[#E5EFE0] text-[#4E7D28] border border-[#DCEBD3] text-xs font-semibold px-4 py-2.5 rounded-md transition inline-flex items-center gap-1.5">
             <span>SUHU STORAGE</span>
           </button>
-          <button onclick="triggerDemoException()" class="bg-white hover:bg-[#F9FBF9] text-[#66B032] border border-[#66B032] text-xs font-semibold px-4 py-2.5 rounded-md transition inline-flex items-center gap-2">
+          <button onclick="triggerDemoException()"
+            class="bg-white hover:bg-[#F9FBF9] text-[#66B032] border border-[#66B032] text-xs font-semibold px-4 py-2.5 rounded-md transition inline-flex items-center gap-2">
             <span>UJI EXCEPTION</span>
           </button>
         </div>
       </div>
 
-      <!-- Right Column: Custom SVG Illustration (Avocado, Mango, Berries & Leaves) -->
-      <div class="md:col-span-6 flex justify-center">
-        <svg class="w-64 sm:w-72 h-auto" viewBox="0 0 300 220" fill="none">
-          <path d="M75 110C45 80 65 35 115 55C105 85 95 100 75 110Z" fill="#66B032"/>
-          <path d="M210 95C235 55 275 75 245 115C225 110 218 102 210 95Z" fill="#82CC4E"/>
-          <path d="M155 55C150 20 190 15 195 50C178 55 166 56 155 55Z" fill="#4E7D28"/>
-          <ellipse cx="182" cy="108" rx="46" ry="34" transform="rotate(-22 182 108)" fill="#F39C12"/>
-          <ellipse cx="174" cy="100" rx="32" ry="20" transform="rotate(-22 174 100)" fill="#E74C3C" fill-opacity="0.55"/>
-          <ellipse cx="105" cy="128" rx="28" ry="38" transform="rotate(-15 105 128)" fill="#3E6B22"/>
-          <ellipse cx="142" cy="142" rx="26" ry="35" transform="rotate(14 142 142)" fill="#4E7D28"/>
-          <ellipse cx="142" cy="142" rx="21" ry="29" transform="rotate(14 142 142)" fill="#C5E88B"/>
-          <circle cx="140" cy="149" r="11" fill="#795548"/>
-          <circle cx="195" cy="162" r="11" fill="#C0392B"/>
-          <circle cx="213" cy="156" r="10" fill="#E74C3C"/>
-          <circle cx="206" cy="173" r="10" fill="#A93226"/>
-          <circle cx="222" cy="171" r="9" fill="#E74C3C"/>
-        </svg>
+      <!-- Right Column: Framed Visual + Live StorageUnit Health Panel -->
+      <div class="md:col-span-6">
+        <div
+          class="h-full bg-gradient-to-br from-[#F4F9F1] via-[#F9FBF9] to-[#EAF5E3] border border-[#DCEBD3] rounded-2xl p-5 shadow-sm relative overflow-hidden flex flex-col justify-between gap-4">
+          <!-- Subtle decorative background circles -->
+          <div class="absolute -top-10 -right-10 w-36 h-36 rounded-full bg-[#66B032]/10 pointer-events-none"></div>
+          <div class="absolute -bottom-10 -left-10 w-28 h-28 rounded-full bg-[#82CC4E]/10 pointer-events-none"></div>
+
+          <!-- Card Header -->
+          <div class="relative z-10 flex items-center justify-between gap-2">
+            <div>
+              <span class="text-[10px] font-bold uppercase tracking-wider text-[#4E7D28]">Monitor Suhu
+                StorageUnit</span>
+              <h4 class="text-sm font-bold text-[#2D3436]">Kesegaran &amp; Kondisi Penyimpanan</h4>
+            </div>
+            <button onclick="openStorageModal()"
+              class="text-[11px] font-semibold px-3 py-1 rounded-full bg-white text-[#4E7D28] border border-[#DCEBD3] hover:bg-[#F4F9F1] transition shrink-0">
+              Atur Suhu
+            </button>
+          </div>
+
+          <!-- Center: Illustration + Live Storage Units -->
+          <div class="relative z-10 grid grid-cols-1 sm:grid-cols-12 items-center gap-4">
+            <div class="sm:col-span-5 flex justify-center">
+              <div
+                class="w-40 h-40 rounded-full bg-white/80 border border-[#DCEBD3] shadow-inner flex items-center justify-center p-3">
+                <svg class="w-full h-auto" viewBox="0 0 300 220" fill="none">
+                  <path d="M75 110C45 80 65 35 115 55C105 85 95 100 75 110Z" fill="#66B032" />
+                  <path d="M210 95C235 55 275 75 245 115C225 110 218 102 210 95Z" fill="#82CC4E" />
+                  <path d="M155 55C150 20 190 15 195 50C178 55 166 56 155 55Z" fill="#4E7D28" />
+                  <ellipse cx="182" cy="108" rx="46" ry="34" transform="rotate(-22 182 108)" fill="#F39C12" />
+                  <ellipse cx="174" cy="100" rx="32" ry="20" transform="rotate(-22 174 100)" fill="#E74C3C"
+                    fill-opacity="0.55" />
+                  <ellipse cx="105" cy="128" rx="28" ry="38" transform="rotate(-15 105 128)" fill="#3E6B22" />
+                  <ellipse cx="142" cy="142" rx="26" ry="35" transform="rotate(14 142 142)" fill="#4E7D28" />
+                  <ellipse cx="142" cy="142" rx="21" ry="29" transform="rotate(14 142 142)" fill="#C5E88B" />
+                  <circle cx="140" cy="149" r="11" fill="#795548" />
+                  <circle cx="195" cy="162" r="11" fill="#C0392B" />
+                  <circle cx="213" cy="156" r="10" fill="#E74C3C" />
+                  <circle cx="206" cy="173" r="10" fill="#A93226" />
+                  <circle cx="222" cy="171" r="9" fill="#E74C3C" />
+                </svg>
+              </div>
+            </div>
+
+            <div id="ovStorageGrid" class="sm:col-span-7 space-y-2 text-[11px]">
+              <div class="bg-white/80 border border-[#DCEBD3] rounded-xl px-3 py-2 text-[#7F8C8D]">Memuat unit
+                penyimpanan...</div>
+            </div>
+          </div>
+
+          <!-- Card Footer Summary -->
+          <div
+            class="relative z-10 pt-2 border-t border-[#DCEBD3]/80 flex flex-wrap items-center justify-between gap-2 text-[11px] text-[#4E7D28]">
+            <span id="ovStrategyPill" class="font-semibold">Strategy: DynamicDiscountStrategy</span>
+            <span id="ovUnitHealthPill"
+              class="px-2.5 py-0.5 rounded-full bg-white/90 border border-[#DCEBD3] font-semibold">Memeriksa
+              unit...</span>
+          </div>
+        </div>
       </div>
     </div>
   </section>
@@ -339,35 +465,53 @@
     <div class="text-center space-y-1.5 mb-8">
       <h2 class="text-2xl font-bold text-[#2D3436]">All Products (Batches)</h2>
       <div class="ornament-line text-sm">🌿</div>
-      <p class="text-xs text-[#7F8C8D]">Subclass <span class="font-medium text-[#2D3436]">FoodProduct</span> dengan penalti suhu, batas harga 60% pokok &amp; pembulatan Rp100 dari Java</p>
+      <p class="text-xs text-[#7F8C8D]">Subclass <span class="font-medium text-[#2D3436]">FoodProduct</span> dengan
+        penalti suhu, batas harga 60% pokok &amp; pembulatan Rp100 dari Java</p>
     </div>
 
     <!-- Rectangular Filter Tabs Connected by Dashed Line -->
     <div class="filter-track flex flex-wrap items-center justify-center gap-2.5 sm:gap-3.5 mb-5">
-      <button onclick="setCategoryFilter('ALL')" data-cat="ALL" class="cat-tab relative z-10 leaf-green text-white text-[11px] font-semibold px-4 py-2 rounded-sm border border-[#66B032] transition">ALL</button>
-      <button onclick="setCategoryFilter('DairyProduct')" data-cat="DairyProduct" class="cat-tab relative z-10 bg-white text-[#7F8C8D] hover:border-[#66B032] text-[11px] font-semibold px-4 py-2 rounded-sm border border-slate-200 transition">DAIRY</button>
-      <button onclick="setCategoryFilter('BakeryProduct')" data-cat="BakeryProduct" class="cat-tab relative z-10 bg-white text-[#7F8C8D] hover:border-[#66B032] text-[11px] font-semibold px-4 py-2 rounded-sm border border-slate-200 transition">BAKERY</button>
-      <button onclick="setCategoryFilter('MeatProduct')" data-cat="MeatProduct" class="cat-tab relative z-10 bg-white text-[#7F8C8D] hover:border-[#66B032] text-[11px] font-semibold px-4 py-2 rounded-sm border border-slate-200 transition">MEAT</button>
-      <button onclick="setCategoryFilter('FrozenProduct')" data-cat="FrozenProduct" class="cat-tab relative z-10 bg-white text-[#7F8C8D] hover:border-[#66B032] text-[11px] font-semibold px-4 py-2 rounded-sm border border-slate-200 transition">FROZEN</button>
-      <button onclick="setCategoryFilter('DryGoodsProduct')" data-cat="DryGoodsProduct" class="cat-tab relative z-10 bg-white text-[#7F8C8D] hover:border-[#66B032] text-[11px] font-semibold px-4 py-2 rounded-sm border border-slate-200 transition">DRY GOODS</button>
+      <button onclick="setCategoryFilter('ALL')" data-cat="ALL"
+        class="cat-tab relative z-10 leaf-green text-white text-[11px] font-semibold px-4 py-2 rounded-sm border border-[#66B032] transition">ALL</button>
+      <button onclick="setCategoryFilter('DairyProduct')" data-cat="DairyProduct"
+        class="cat-tab relative z-10 bg-white text-[#7F8C8D] hover:border-[#66B032] text-[11px] font-semibold px-4 py-2 rounded-sm border border-slate-200 transition">DAIRY</button>
+      <button onclick="setCategoryFilter('BakeryProduct')" data-cat="BakeryProduct"
+        class="cat-tab relative z-10 bg-white text-[#7F8C8D] hover:border-[#66B032] text-[11px] font-semibold px-4 py-2 rounded-sm border border-slate-200 transition">BAKERY</button>
+      <button onclick="setCategoryFilter('MeatProduct')" data-cat="MeatProduct"
+        class="cat-tab relative z-10 bg-white text-[#7F8C8D] hover:border-[#66B032] text-[11px] font-semibold px-4 py-2 rounded-sm border border-slate-200 transition">MEAT</button>
+      <button onclick="setCategoryFilter('FrozenProduct')" data-cat="FrozenProduct"
+        class="cat-tab relative z-10 bg-white text-[#7F8C8D] hover:border-[#66B032] text-[11px] font-semibold px-4 py-2 rounded-sm border border-slate-200 transition">FROZEN</button>
+      <button onclick="setCategoryFilter('DryGoodsProduct')" data-cat="DryGoodsProduct"
+        class="cat-tab relative z-10 bg-white text-[#7F8C8D] hover:border-[#66B032] text-[11px] font-semibold px-4 py-2 rounded-sm border border-slate-200 transition">DRY
+        GOODS</button>
     </div>
 
     <!-- Search & Sort Bar -->
     <div class="max-w-3xl mx-auto mb-7 flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5 text-xs">
       <div class="relative flex-1">
-        <svg class="w-4 h-4 text-[#7F8C8D] absolute left-3 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M17 11A6 6 0 1 1 5 11a6 6 0 0 1 12 0z"/></svg>
-        <input id="productSearchInput" type="text" oninput="renderProducts()" placeholder="Cari nama produk, SKU (DAI-001), atau kode batch (B-S1)..." class="w-full bg-[#F9FBF9] border border-[#E5EFE0] rounded-lg pl-9 pr-3 py-2 text-[#2D3436] focus:outline-none focus:border-[#66B032]" />
+        <svg class="w-4 h-4 text-[#7F8C8D] absolute left-3 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor"
+          stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round"
+            d="M21 21l-4.35-4.35M17 11A6 6 0 1 1 5 11a6 6 0 0 1 12 0z" />
+        </svg>
+        <input id="productSearchInput" type="text" oninput="renderProducts()"
+          placeholder="Cari nama produk, SKU (DAI-001), atau kode batch (B-S1)..."
+          class="w-full bg-[#F9FBF9] border border-[#E5EFE0] rounded-lg pl-9 pr-3 py-2 text-[#2D3436] focus:outline-none focus:border-[#66B032]" />
       </div>
       <div class="flex items-center gap-2">
-        <select id="productSortSelect" onchange="renderProducts()" class="bg-[#F9FBF9] border border-[#E5EFE0] rounded-lg px-3 py-2 font-medium text-[#2D3436] focus:outline-none focus:border-[#66B032]">
+        <select id="productSortSelect" onchange="renderProducts()"
+          class="bg-[#F9FBF9] border border-[#E5EFE0] rounded-lg px-3 py-2 font-medium text-[#2D3436] focus:outline-none focus:border-[#66B032]">
           <option value="DEFAULT">Urutan Default</option>
           <option value="EXPIRY_ASC">Kedaluwarsa Terdekat (FEFO)</option>
           <option value="PRIORITY_DESC">Skor Prioritas Tertinggi</option>
           <option value="STOCK_ASC">Stok Terendah</option>
           <option value="PRICE_ASC">Harga Termurah</option>
         </select>
-        <span id="productsCountLabel" class="text-[11px] font-semibold text-[#7F8C8D] whitespace-nowrap px-2">0 batch</span>
-        <button onclick="openAddModal()" class="leaf-green leaf-green-hover text-white font-semibold px-3.5 py-2 rounded-lg whitespace-nowrap transition">+ Tambah Produk</button>
+        <span id="productsCountLabel" class="text-[11px] font-semibold text-[#7F8C8D] whitespace-nowrap px-2">0
+          batch</span>
+        <button onclick="openAddModal()"
+          class="leaf-green leaf-green-hover text-white font-semibold px-3.5 py-2 rounded-lg whitespace-nowrap transition">+
+          Tambah Produk</button>
       </div>
     </div>
 
@@ -383,14 +527,16 @@
       <div class="md:col-span-7 space-y-3 text-center md:text-left">
         <p id="bannerSubLabel" class="text-sm font-medium text-[#A9DF85]">Strategy Pattern &bull; FEFO Kasir</p>
         <h2 class="text-2xl sm:text-3xl font-bold text-white leading-snug">
-          Dynamic &amp; Aggressive<br/>DiscountStrategy
+          Dynamic &amp; Aggressive<br />DiscountStrategy
         </h2>
         <div class="pt-2 flex flex-wrap justify-center md:justify-start gap-2.5">
-          <button onclick="openKasirModal()" class="border border-white text-white hover:bg-white hover:text-[#4E7D28] text-xs font-semibold px-6 py-2.5 rounded-sm transition inline-flex items-center gap-2">
+          <button onclick="openKasirModal()"
+            class="border border-white text-white hover:bg-white hover:text-[#4E7D28] text-xs font-semibold px-6 py-2.5 rounded-sm transition inline-flex items-center gap-2">
             <span>SIMULASI KASIR FEFO</span>
             <span>&rarr;</span>
           </button>
-          <button onclick="confirmDisposeExpired()" class="bg-white/15 hover:bg-white/25 text-white border border-white/40 text-xs font-semibold px-5 py-2.5 rounded-sm transition">
+          <button onclick="confirmDisposeExpired()"
+            class="bg-white/15 hover:bg-white/25 text-white border border-white/40 text-xs font-semibold px-5 py-2.5 rounded-sm transition">
             BUANG STOK KEDALUWARSA
           </button>
         </div>
@@ -398,17 +544,17 @@
 
       <div class="md:col-span-5 flex justify-center md:justify-end">
         <svg class="w-64 sm:w-72 h-auto" viewBox="0 0 300 180" fill="none">
-          <circle cx="115" cy="75" r="26" fill="#66B032"/>
-          <circle cx="155" cy="65" r="30" fill="#82CC4E"/>
-          <circle cx="195" cy="78" r="24" fill="#66B032"/>
-          <ellipse cx="132" cy="78" rx="11" ry="24" transform="rotate(-25 132 78)" fill="#F1C40F"/>
-          <path d="M180 88L218 68L204 96Z" fill="#E67E22"/>
-          <circle cx="105" cy="92" r="15" fill="#E74C3C"/>
-          <circle cx="208" cy="94" r="16" fill="#8E44AD"/>
-          <path d="M82 96H228L212 156C210 162 204 166 198 166H112C106 166 100 162 98 156L82 96Z" fill="#D49B54"/>
-          <path d="M78 96H232" stroke="#B67D38" stroke-width="6" stroke-linecap="round"/>
-          <path d="M92 118H218M96 140H214" stroke="#B67D38" stroke-width="2.5"/>
-          <path d="M120 96L125 166M155 96V166M190 96L185 166" stroke="#B67D38" stroke-width="2.5"/>
+          <circle cx="115" cy="75" r="26" fill="#66B032" />
+          <circle cx="155" cy="65" r="30" fill="#82CC4E" />
+          <circle cx="195" cy="78" r="24" fill="#66B032" />
+          <ellipse cx="132" cy="78" rx="11" ry="24" transform="rotate(-25 132 78)" fill="#F1C40F" />
+          <path d="M180 88L218 68L204 96Z" fill="#E67E22" />
+          <circle cx="105" cy="92" r="15" fill="#E74C3C" />
+          <circle cx="208" cy="94" r="16" fill="#8E44AD" />
+          <path d="M82 96H228L212 156C210 162 204 166 198 166H112C106 166 100 162 98 156L82 96Z" fill="#D49B54" />
+          <path d="M78 96H232" stroke="#B67D38" stroke-width="6" stroke-linecap="round" />
+          <path d="M92 118H218M96 140H214" stroke="#B67D38" stroke-width="2.5" />
+          <path d="M120 96L125 166M155 96V166M190 96L185 166" stroke="#B67D38" stroke-width="2.5" />
         </svg>
       </div>
     </div>
@@ -421,7 +567,10 @@
     <div class="text-center space-y-1.5 mb-9">
       <h2 class="text-2xl font-bold text-[#2D3436]">Analytics &amp; Reports</h2>
       <div class="ornament-line text-sm">🌿</div>
-      <p class="text-xs text-[#7F8C8D]">Hasil kalkulasi Java <span class="font-medium text-[#2D3436]">PriorityService</span>, <span class="font-medium text-[#2D3436]">ReorderAdvisor</span>, dan <span class="font-medium text-[#2D3436]">LossCalculator</span></p>
+      <p class="text-xs text-[#7F8C8D]">Hasil kalkulasi Java <span
+          class="font-medium text-[#2D3436]">PriorityService</span>, <span
+          class="font-medium text-[#2D3436]">ReorderAdvisor</span>, dan <span
+          class="font-medium text-[#2D3436]">LossCalculator</span></p>
     </div>
 
     <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
@@ -429,7 +578,8 @@
       <div class="bg-white border border-[#EEF2EC] rounded-xl p-5 shadow-sm flex flex-col justify-between gap-4">
         <div class="flex items-center justify-between border-b border-slate-100 pb-3">
           <span class="text-xs font-bold text-[#2D3436]">PriorityService &amp; ReorderAdvisor</span>
-          <span class="text-[10px] font-semibold bg-[#F4F9F1] text-[#66B032] px-2.5 py-1 rounded-full">Urgency &amp; Stock</span>
+          <span class="text-[10px] font-semibold bg-[#F4F9F1] text-[#66B032] px-2.5 py-1 rounded-full">Urgency &amp;
+            Stock</span>
         </div>
         <div id="priorityReorderBody" class="space-y-2 text-xs max-h-72 overflow-y-auto pr-1"></div>
       </div>
@@ -467,19 +617,24 @@
         </div>
 
         <div class="flex flex-wrap items-center gap-2">
-          <button onclick="openKasirModal()" class="leaf-green leaf-green-hover text-white text-xs font-semibold px-4 py-2 rounded-md transition">
+          <button onclick="openKasirModal()"
+            class="leaf-green leaf-green-hover text-white text-xs font-semibold px-4 py-2 rounded-md transition">
             Kasir FEFO
           </button>
-          <button onclick="openReceiptHistoryModal()" class="bg-[#F4F9F1] hover:bg-[#E5EFE0] text-[#4E7D28] border border-[#DCEBD3] text-xs font-semibold px-3.5 py-2 rounded-md transition">
+          <button onclick="openReceiptHistoryModal()"
+            class="bg-[#F4F9F1] hover:bg-[#E5EFE0] text-[#4E7D28] border border-[#DCEBD3] text-xs font-semibold px-3.5 py-2 rounded-md transition">
             Riwayat Struk
           </button>
-          <button onclick="confirmDisposeExpired()" class="bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 text-xs font-semibold px-3.5 py-2 rounded-md transition">
+          <button onclick="confirmDisposeExpired()"
+            class="bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 text-xs font-semibold px-3.5 py-2 rounded-md transition">
             Buang Expired
           </button>
-          <a href="/api/export" download="smartfood-report.json" class="bg-white hover:bg-[#F9FBF9] text-[#2D3436] border border-slate-200 text-xs font-semibold px-3.5 py-2 rounded-md transition">
+          <a href="/api/export" download="smartfood-report.json"
+            class="bg-white hover:bg-[#F9FBF9] text-[#2D3436] border border-slate-200 text-xs font-semibold px-3.5 py-2 rounded-md transition">
             Export JSON
           </a>
-          <button onclick="openOodModal()" class="bg-white hover:bg-[#F9FBF9] text-[#2D3436] border border-slate-200 text-xs font-semibold px-3.5 py-2 rounded-md transition">
+          <button onclick="openOodModal()"
+            class="bg-white hover:bg-[#F9FBF9] text-[#2D3436] border border-slate-200 text-xs font-semibold px-3.5 py-2 rounded-md transition">
             Arsitektur OOD
           </button>
         </div>
@@ -500,7 +655,8 @@
       <div class="bg-white border border-[#EEF2EC] rounded-xl p-5 shadow-sm space-y-3">
         <div class="flex items-center justify-between border-b border-slate-100 pb-2.5">
           <span class="text-xs font-bold text-[#2D3436]">Permintaan 14 Hari Terakhir (SalesHistory)</span>
-          <span class="text-[10px] font-semibold bg-[#F4F9F1] text-[#66B032] px-2.5 py-0.5 rounded-full">DemandEstimator</span>
+          <span
+            class="text-[10px] font-semibold bg-[#F4F9F1] text-[#66B032] px-2.5 py-0.5 rounded-full">DemandEstimator</span>
         </div>
         <div id="salesHistoryBody" class="space-y-1.5 text-[11px] max-h-36 overflow-y-auto pr-1"></div>
       </div>
@@ -509,7 +665,8 @@
 
   <!-- Minimal Footer -->
   <footer class="border-t border-slate-100 py-6 text-center text-[11px] text-[#7F8C8D]">
-    SmartFoodInventory &bull; Real Java OOD Web Application (<code class="text-[#4E7D28]">smartfood.web.SmartFoodWebServer</code>)
+    SmartFoodInventory &bull; Real Java OOD Web Application (<code
+      class="text-[#4E7D28]">smartfood.web.SmartFoodWebServer</code>)
   </footer>
 
   <!-- =========================================================
@@ -520,32 +677,41 @@
     <div class="bg-white rounded-2xl max-w-lg w-full p-6 shadow-2xl space-y-4 max-h-[92vh] overflow-y-auto">
       <div class="flex items-center justify-between border-b border-slate-100 pb-3">
         <div>
-          <span class="text-[10px] font-bold uppercase tracking-wider text-[#66B032]">SalesService (FEFO &amp; Batch)</span>
+          <span class="text-[10px] font-bold uppercase tracking-wider text-[#66B032]">SalesService (FEFO &amp;
+            Batch)</span>
           <h3 class="text-base font-bold text-[#2D3436]">Transaksi Kasir Java</h3>
         </div>
-        <button onclick="closeModal('kasirModal')" class="text-slate-400 hover:text-slate-700 text-xl leading-none">&times;</button>
+        <button onclick="closeModal('kasirModal')"
+          class="text-slate-400 hover:text-slate-700 text-xl leading-none">&times;</button>
       </div>
 
       <!-- Mode Penjualan: SKU (FEFO) vs Batch Spesifik -->
       <div class="flex gap-2 text-xs">
-        <button id="modeSkuBtn" onclick="setKasirMode('SKU')" class="flex-1 py-2 rounded-lg font-semibold leaf-green text-white transition">Jual per SKU (FEFO Otomatis)</button>
-        <button id="modeBatchBtn" onclick="setKasirMode('BATCH')" class="flex-1 py-2 rounded-lg font-semibold bg-slate-100 text-[#7F8C8D] transition">Jual Batch Spesifik</button>
+        <button id="modeSkuBtn" onclick="setKasirMode('SKU')"
+          class="flex-1 py-2 rounded-lg font-semibold leaf-green text-white transition">Jual per SKU (FEFO
+          Otomatis)</button>
+        <button id="modeBatchBtn" onclick="setKasirMode('BATCH')"
+          class="flex-1 py-2 rounded-lg font-semibold bg-slate-100 text-[#7F8C8D] transition">Jual Batch
+          Spesifik</button>
       </div>
 
       <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
         <div class="sm:col-span-2">
           <label id="kasirSelectLabel" class="block font-semibold text-[#7F8C8D] mb-1">Pilih SKU Produk</label>
-          <select id="kasirTargetSelect" onchange="updateKasirPreview()" class="w-full border border-slate-200 rounded-lg px-3 py-2 font-medium text-[#2D3436] focus:outline-none focus:border-[#66B032]"></select>
+          <select id="kasirTargetSelect" onchange="updateKasirPreview()"
+            class="w-full border border-slate-200 rounded-lg px-3 py-2 font-medium text-[#2D3436] focus:outline-none focus:border-[#66B032]"></select>
         </div>
         <div>
           <label class="block font-semibold text-[#7F8C8D] mb-1">Jumlah</label>
-          <input id="kasirQtyInput" type="number" value="1" min="1" oninput="updateKasirPreview()" class="w-full border border-slate-200 rounded-lg px-3 py-2 font-bold text-[#2D3436] focus:outline-none focus:border-[#66B032]" />
+          <input id="kasirQtyInput" type="number" value="1" min="1" oninput="updateKasirPreview()"
+            class="w-full border border-slate-200 rounded-lg px-3 py-2 font-bold text-[#2D3436] focus:outline-none focus:border-[#66B032]" />
         </div>
       </div>
 
       <div class="text-xs">
         <label class="block font-semibold text-[#7F8C8D] mb-1">DiscountStrategy (Runtime Polymorphism)</label>
-        <select id="kasirStrategySelect" onchange="changeGlobalStrategy(this.value)" class="w-full border border-slate-200 rounded-lg px-3 py-2 font-medium text-[#2D3436] focus:outline-none focus:border-[#66B032]">
+        <select id="kasirStrategySelect" onchange="changeGlobalStrategy(this.value)"
+          class="w-full border border-slate-200 rounded-lg px-3 py-2 font-medium text-[#2D3436] focus:outline-none focus:border-[#66B032]">
           <option value="DYNAMIC">DynamicDiscountStrategy (Diskon Dinamis Standar)</option>
           <option value="AGGRESSIVE">AggressiveDiscountStrategy (Cuci Gudang x1.25)</option>
           <option value="NO_DISCOUNT">NoDiscountStrategy (0%)</option>
@@ -558,21 +724,31 @@
       <div class="border border-slate-200 rounded-xl p-3.5 space-y-2 text-xs">
         <div class="flex items-center justify-between">
           <span class="font-bold text-[#2D3436]">Keranjang Belanja (<span id="cartCountBadge">0</span> item)</span>
-          <button onclick="addToCart()" class="bg-[#F4F9F1] hover:bg-[#E5EFE0] text-[#4E7D28] border border-[#DCEBD3] font-semibold px-3 py-1 rounded-md">+ Tambah ke Keranjang</button>
+          <button onclick="addToCart()"
+            class="bg-[#F4F9F1] hover:bg-[#E5EFE0] text-[#4E7D28] border border-[#DCEBD3] font-semibold px-3 py-1 rounded-md">+
+            Tambah ke Keranjang</button>
         </div>
         <div id="kasirCartBox" class="space-y-1.5 text-[11px] text-[#7F8C8D]">
-          Belum ada item di keranjang. Anda bisa langsung klik <strong>Bayar Langsung</strong> atau tambahkan beberapa produk ke keranjang.
+          Belum ada item di keranjang. Anda bisa langsung klik <strong>Bayar Langsung</strong> atau tambahkan beberapa
+          produk ke keranjang.
         </div>
       </div>
 
-      <div id="kasirReceiptBox" class="hidden bg-slate-50 border border-dashed border-[#66B032] rounded-xl p-3.5 text-xs space-y-1.5"></div>
+      <div id="kasirReceiptBox"
+        class="hidden bg-slate-50 border border-dashed border-[#66B032] rounded-xl p-3.5 text-xs space-y-1.5"></div>
 
       <div class="flex flex-wrap items-center justify-between gap-2 pt-2">
-        <button onclick="triggerDemoException()" class="text-xs font-semibold text-rose-600 hover:underline">Uji Exception</button>
+        <button onclick="triggerDemoException()" class="text-xs font-semibold text-rose-600 hover:underline">Uji
+          Exception</button>
         <div class="flex flex-wrap gap-2">
-          <button onclick="closeModal('kasirModal')" class="px-3.5 py-2 text-xs font-semibold text-[#7F8C8D] hover:bg-slate-100 rounded-lg">Tutup</button>
-          <button id="checkoutCartBtn" onclick="checkoutCart()" class="hidden bg-[#4E7D28] hover:bg-[#3f6720] text-white text-xs font-semibold px-4 py-2 rounded-lg">Checkout Keranjang</button>
-          <button onclick="executeSale()" class="leaf-green leaf-green-hover text-white text-xs font-semibold px-4 py-2 rounded-lg">Bayar Langsung</button>
+          <button onclick="closeModal('kasirModal')"
+            class="px-3.5 py-2 text-xs font-semibold text-[#7F8C8D] hover:bg-slate-100 rounded-lg">Tutup</button>
+          <button id="checkoutCartBtn" onclick="checkoutCart()"
+            class="hidden bg-[#4E7D28] hover:bg-[#3f6720] text-white text-xs font-semibold px-4 py-2 rounded-lg">Checkout
+            Keranjang</button>
+          <button onclick="executeSale()"
+            class="leaf-green leaf-green-hover text-white text-xs font-semibold px-4 py-2 rounded-lg">Bayar
+            Langsung</button>
         </div>
       </div>
     </div>
@@ -586,27 +762,32 @@
           <span class="text-[10px] font-bold uppercase tracking-wider text-[#66B032]">FoodProduct Factory</span>
           <h3 class="text-base font-bold text-[#2D3436]">Tambah Produk / Batch Baru</h3>
         </div>
-        <button onclick="closeModal('addModal')" class="text-slate-400 hover:text-slate-700 text-xl leading-none">&times;</button>
+        <button onclick="closeModal('addModal')"
+          class="text-slate-400 hover:text-slate-700 text-xl leading-none">&times;</button>
       </div>
       <div class="space-y-3 text-xs">
         <div>
           <label class="block font-semibold text-[#7F8C8D] mb-1">Nama Produk</label>
-          <input id="newProdName" type="text" placeholder="Contoh: Yogurt Segar 500ml" class="w-full border border-slate-200 rounded-lg px-3 py-2 focus:outline-none focus:border-[#66B032]" />
+          <input id="newProdName" type="text" placeholder="Contoh: Yogurt Segar 500ml"
+            class="w-full border border-slate-200 rounded-lg px-3 py-2 focus:outline-none focus:border-[#66B032]" />
         </div>
         <div class="grid grid-cols-2 gap-3">
           <div>
             <label class="block font-semibold text-[#7F8C8D] mb-1">SKU (Opsional)</label>
-            <input id="newProdSku" type="text" placeholder="Otomatis jika kosong" class="w-full border border-slate-200 rounded-lg px-3 py-2 focus:outline-none focus:border-[#66B032]" />
+            <input id="newProdSku" type="text" placeholder="Otomatis jika kosong"
+              class="w-full border border-slate-200 rounded-lg px-3 py-2 focus:outline-none focus:border-[#66B032]" />
           </div>
           <div>
             <label class="block font-semibold text-[#7F8C8D] mb-1">Kode Batch (Opsional)</label>
-            <input id="newProdBatchCode" type="text" placeholder="Otomatis jika kosong" class="w-full border border-slate-200 rounded-lg px-3 py-2 focus:outline-none focus:border-[#66B032]" />
+            <input id="newProdBatchCode" type="text" placeholder="Otomatis jika kosong"
+              class="w-full border border-slate-200 rounded-lg px-3 py-2 focus:outline-none focus:border-[#66B032]" />
           </div>
         </div>
         <div class="grid grid-cols-2 gap-3">
           <div>
             <label class="block font-semibold text-[#7F8C8D] mb-1">Subclass</label>
-            <select id="newProdType" onchange="onNewSubclassChange()" class="w-full border border-slate-200 rounded-lg px-3 py-2 bg-white">
+            <select id="newProdType" onchange="onNewSubclassChange()"
+              class="w-full border border-slate-200 rounded-lg px-3 py-2 bg-white">
               <option value="DairyProduct">DairyProduct</option>
               <option value="BakeryProduct">BakeryProduct</option>
               <option value="MeatProduct">MeatProduct</option>
@@ -616,23 +797,27 @@
           </div>
           <div>
             <label class="block font-semibold text-[#7F8C8D] mb-1">Stok Awal</label>
-            <input id="newProdStock" type="number" value="15" min="1" class="w-full border border-slate-200 rounded-lg px-3 py-2" />
+            <input id="newProdStock" type="number" value="15" min="1"
+              class="w-full border border-slate-200 rounded-lg px-3 py-2" />
           </div>
         </div>
         <div class="grid grid-cols-2 gap-3">
           <div>
             <label class="block font-semibold text-[#7F8C8D] mb-1">Harga Pokok (Rp)</label>
-            <input id="newProdCost" type="number" value="18000" min="100" class="w-full border border-slate-200 rounded-lg px-3 py-2" />
+            <input id="newProdCost" type="number" value="18000" min="100"
+              class="w-full border border-slate-200 rounded-lg px-3 py-2" />
           </div>
           <div>
             <label class="block font-semibold text-[#7F8C8D] mb-1">Harga Jual Dasar (Rp)</label>
-            <input id="newProdPrice" type="number" value="25000" min="100" class="w-full border border-slate-200 rounded-lg px-3 py-2" />
+            <input id="newProdPrice" type="number" value="25000" min="100"
+              class="w-full border border-slate-200 rounded-lg px-3 py-2" />
           </div>
         </div>
         <div class="grid grid-cols-2 gap-3">
           <div>
             <label class="block font-semibold text-[#7F8C8D] mb-1">Kedaluwarsa (Hari lagi)</label>
-            <input id="newProdDays" type="number" value="5" class="w-full border border-slate-200 rounded-lg px-3 py-2" />
+            <input id="newProdDays" type="number" value="5"
+              class="w-full border border-slate-200 rounded-lg px-3 py-2" />
           </div>
           <div>
             <label class="block font-semibold text-[#7F8C8D] mb-1">Unit Penyimpanan</label>
@@ -643,7 +828,8 @@
           <div>
             <div class="flex items-center justify-between mb-1">
               <label class="font-semibold text-[#7F8C8D]">Pemasok (Supplier)</label>
-              <button type="button" onclick="toggleQuickSupplier()" class="text-[10px] font-bold text-[#66B032] hover:underline">+ Pemasok</button>
+              <button type="button" onclick="toggleQuickSupplier()"
+                class="text-[10px] font-bold text-[#66B032] hover:underline">+ Pemasok</button>
             </div>
             <select id="newProdSupplier" class="w-full border border-slate-200 rounded-lg px-3 py-2 bg-white"></select>
           </div>
@@ -657,18 +843,25 @@
         <div id="quickSupplierBox" class="hidden bg-[#F9FBF9] border border-[#DCEBD3] rounded-xl p-3 space-y-2">
           <p class="font-bold text-[#4E7D28] text-[11px]">Daftarkan Pemasok Baru</p>
           <div class="grid grid-cols-3 gap-2">
-            <input id="newSupName" type="text" placeholder="Nama pemasok" class="col-span-2 border border-slate-200 rounded-lg px-2.5 py-1.5 bg-white" />
-            <input id="newSupLead" type="number" min="0" value="2" placeholder="Lead (h)" class="border border-slate-200 rounded-lg px-2.5 py-1.5 bg-white" />
+            <input id="newSupName" type="text" placeholder="Nama pemasok"
+              class="col-span-2 border border-slate-200 rounded-lg px-2.5 py-1.5 bg-white" />
+            <input id="newSupLead" type="number" min="0" value="2" placeholder="Lead (h)"
+              class="border border-slate-200 rounded-lg px-2.5 py-1.5 bg-white" />
           </div>
           <div class="flex justify-end gap-2">
-            <button type="button" onclick="toggleQuickSupplier(false)" class="text-[11px] text-[#7F8C8D] px-2 py-1">Batal</button>
-            <button type="button" onclick="saveNewSupplier()" class="leaf-green text-white text-[11px] font-semibold px-3 py-1 rounded-md">Tambah Pemasok</button>
+            <button type="button" onclick="toggleQuickSupplier(false)"
+              class="text-[11px] text-[#7F8C8D] px-2 py-1">Batal</button>
+            <button type="button" onclick="saveNewSupplier()"
+              class="leaf-green text-white text-[11px] font-semibold px-3 py-1 rounded-md">Tambah Pemasok</button>
           </div>
         </div>
       </div>
       <div class="flex justify-end gap-2 pt-2">
-        <button onclick="closeModal('addModal')" class="px-4 py-2 text-xs font-semibold text-[#7F8C8D] hover:bg-slate-100 rounded-lg">Batal</button>
-        <button onclick="saveNewProduct()" class="leaf-green leaf-green-hover text-white text-xs font-semibold px-5 py-2 rounded-lg">Simpan Batch</button>
+        <button onclick="closeModal('addModal')"
+          class="px-4 py-2 text-xs font-semibold text-[#7F8C8D] hover:bg-slate-100 rounded-lg">Batal</button>
+        <button onclick="saveNewProduct()"
+          class="leaf-green leaf-green-hover text-white text-xs font-semibold px-5 py-2 rounded-lg">Simpan
+          Batch</button>
       </div>
     </div>
   </div>
@@ -678,31 +871,38 @@
     <div class="bg-white rounded-2xl max-w-lg w-full p-6 shadow-2xl space-y-4 max-h-[92vh] overflow-y-auto">
       <div class="flex items-center justify-between border-b border-slate-100 pb-3">
         <div>
-          <span class="text-[10px] font-bold uppercase tracking-wider text-[#66B032]">StorageUnit &amp; StorageCondition</span>
+          <span class="text-[10px] font-bold uppercase tracking-wider text-[#66B032]">StorageUnit &amp;
+            StorageCondition</span>
           <h3 class="text-base font-bold text-[#2D3436]">Kontrol Suhu Unit Penyimpanan</h3>
         </div>
-        <button onclick="closeModal('storageModal')" class="text-slate-400 hover:text-slate-700 text-xl leading-none">&times;</button>
+        <button onclick="closeModal('storageModal')"
+          class="text-slate-400 hover:text-slate-700 text-xl leading-none">&times;</button>
       </div>
-      <p class="text-xs text-[#7F8C8D]">Mengubah suhu di luar rentang ideal memicu <strong>penalti umur efektif</strong> sesuai sensitivitas masing-masing subclass <code>FoodProduct</code>.</p>
+      <p class="text-xs text-[#7F8C8D]">Mengubah suhu di luar rentang ideal memicu <strong>penalti umur efektif</strong>
+        sesuai sensitivitas masing-masing subclass <code>FoodProduct</code>.</p>
       <div id="storageUnitsBody" class="space-y-2.5 text-xs"></div>
 
       <!-- Form Tambah Unit Penyimpanan Baru -->
       <div class="bg-[#F9FBF9] border border-[#DCEBD3] rounded-xl p-3.5 space-y-2 text-xs">
         <p class="font-bold text-[#4E7D28]">+ Tambah Unit Penyimpanan Baru</p>
         <div class="grid grid-cols-1 sm:grid-cols-4 gap-2">
-          <input id="newUnitId" type="text" placeholder="ID (mis. CH-03)" class="border border-slate-200 rounded-lg px-2.5 py-1.5 bg-white" />
+          <input id="newUnitId" type="text" placeholder="ID (mis. CH-03)"
+            class="border border-slate-200 rounded-lg px-2.5 py-1.5 bg-white" />
           <select id="newUnitCond" class="border border-slate-200 rounded-lg px-2.5 py-1.5 bg-white">
             <option value="CHILLED">CHILLED (0..5°C)</option>
             <option value="FROZEN">FROZEN (-25..-15°C)</option>
             <option value="AMBIENT">AMBIENT (15..30°C)</option>
           </select>
-          <input id="newUnitTemp" type="number" step="0.5" value="2.5" placeholder="Suhu °C" class="border border-slate-200 rounded-lg px-2.5 py-1.5 bg-white" />
-          <button onclick="saveNewStorageUnit()" class="leaf-green leaf-green-hover text-white font-semibold px-3 py-1.5 rounded-lg">Tambah Unit</button>
+          <input id="newUnitTemp" type="number" step="0.5" value="2.5" placeholder="Suhu °C"
+            class="border border-slate-200 rounded-lg px-2.5 py-1.5 bg-white" />
+          <button onclick="saveNewStorageUnit()"
+            class="leaf-green leaf-green-hover text-white font-semibold px-3 py-1.5 rounded-lg">Tambah Unit</button>
         </div>
       </div>
 
       <div class="flex justify-end pt-1">
-        <button onclick="closeModal('storageModal')" class="px-4 py-2 text-xs font-semibold text-[#7F8C8D] hover:bg-slate-100 rounded-lg">Tutup</button>
+        <button onclick="closeModal('storageModal')"
+          class="px-4 py-2 text-xs font-semibold text-[#7F8C8D] hover:bg-slate-100 rounded-lg">Tutup</button>
       </div>
     </div>
   </div>
@@ -715,7 +915,8 @@
           <span class="text-[10px] font-bold uppercase tracking-wider text-[#66B032]">Encapsulation Mutator</span>
           <h3 class="text-base font-bold text-[#2D3436]">Ubah Harga &amp; Unit Batch</h3>
         </div>
-        <button onclick="closeModal('editBatchModal')" class="text-slate-400 hover:text-slate-700 text-xl leading-none">&times;</button>
+        <button onclick="closeModal('editBatchModal')"
+          class="text-slate-400 hover:text-slate-700 text-xl leading-none">&times;</button>
       </div>
       <div class="space-y-3 text-xs">
         <div class="bg-[#F9FBF9] border border-[#E5EFE0] rounded-xl p-3">
@@ -725,11 +926,14 @@
         <input id="editBatchCode" type="hidden" />
         <div>
           <label class="block font-semibold text-[#7F8C8D] mb-1">Subclass FoodProduct (Tipe OOP Tetap)</label>
-          <input id="editBatchSubclass" type="text" readonly class="w-full border border-slate-200 rounded-lg px-3 py-2 bg-slate-50 text-[#7F8C8D] font-medium cursor-not-allowed" />
+          <input id="editBatchSubclass" type="text" readonly
+            class="w-full border border-slate-200 rounded-lg px-3 py-2 bg-slate-50 text-[#7F8C8D] font-medium cursor-not-allowed" />
         </div>
         <div>
-          <label class="block font-semibold text-[#7F8C8D] mb-1">Harga Jual Dasar (Rp) &mdash; minimal harga pokok</label>
-          <input id="editBatchPrice" type="number" min="100" step="100" class="w-full border border-slate-200 rounded-lg px-3 py-2 font-bold text-[#2D3436] focus:outline-none focus:border-[#66B032]" />
+          <label class="block font-semibold text-[#7F8C8D] mb-1">Harga Jual Dasar (Rp) &mdash; minimal harga
+            pokok</label>
+          <input id="editBatchPrice" type="number" min="100" step="100"
+            class="w-full border border-slate-200 rounded-lg px-3 py-2 font-bold text-[#2D3436] focus:outline-none focus:border-[#66B032]" />
         </div>
         <div>
           <label class="block font-semibold text-[#7F8C8D] mb-1">Pindahkan Unit Penyimpanan</label>
@@ -737,8 +941,11 @@
         </div>
       </div>
       <div class="flex justify-end gap-2 pt-2">
-        <button onclick="closeModal('editBatchModal')" class="px-4 py-2 text-xs font-semibold text-[#7F8C8D] hover:bg-slate-100 rounded-lg">Batal</button>
-        <button onclick="saveBatchEdit()" class="leaf-green leaf-green-hover text-white text-xs font-semibold px-5 py-2 rounded-lg">Simpan Perubahan</button>
+        <button onclick="closeModal('editBatchModal')"
+          class="px-4 py-2 text-xs font-semibold text-[#7F8C8D] hover:bg-slate-100 rounded-lg">Batal</button>
+        <button onclick="saveBatchEdit()"
+          class="leaf-green leaf-green-hover text-white text-xs font-semibold px-5 py-2 rounded-lg">Simpan
+          Perubahan</button>
       </div>
     </div>
   </div>
@@ -751,11 +958,13 @@
           <span class="text-[10px] font-bold uppercase tracking-wider text-[#66B032]">SalesHistory &amp; Receipts</span>
           <h3 class="text-base font-bold text-[#2D3436]">Riwayat Struk Transaksi</h3>
         </div>
-        <button onclick="closeModal('receiptHistoryModal')" class="text-slate-400 hover:text-slate-700 text-xl leading-none">&times;</button>
+        <button onclick="closeModal('receiptHistoryModal')"
+          class="text-slate-400 hover:text-slate-700 text-xl leading-none">&times;</button>
       </div>
       <div id="receiptHistoryBody" class="space-y-3 text-xs"></div>
       <div class="flex justify-end pt-1">
-        <button onclick="closeModal('receiptHistoryModal')" class="px-4 py-2 text-xs font-semibold text-[#7F8C8D] hover:bg-slate-100 rounded-lg">Tutup</button>
+        <button onclick="closeModal('receiptHistoryModal')"
+          class="px-4 py-2 text-xs font-semibold text-[#7F8C8D] hover:bg-slate-100 rounded-lg">Tutup</button>
       </div>
     </div>
   </div>
@@ -769,8 +978,11 @@
         <p id="confirmMessage" class="text-xs text-[#7F8C8D] mt-1.5 leading-relaxed"></p>
       </div>
       <div class="flex justify-end gap-2 pt-1">
-        <button onclick="closeModal('confirmModal')" class="px-4 py-2 text-xs font-semibold text-[#7F8C8D] hover:bg-slate-100 rounded-lg">Batal</button>
-        <button id="confirmOkBtn" class="leaf-green leaf-green-hover text-white text-xs font-semibold px-4 py-2 rounded-lg">Ya, Lanjutkan</button>
+        <button onclick="closeModal('confirmModal')"
+          class="px-4 py-2 text-xs font-semibold text-[#7F8C8D] hover:bg-slate-100 rounded-lg">Batal</button>
+        <button id="confirmOkBtn"
+          class="leaf-green leaf-green-hover text-white text-xs font-semibold px-4 py-2 rounded-lg">Ya,
+          Lanjutkan</button>
       </div>
     </div>
   </div>
@@ -786,24 +998,44 @@
           <span class="text-[10px] font-bold uppercase tracking-wider text-[#66B032]">Class Diagram &amp; Package</span>
           <h3 class="text-base font-bold text-[#2D3436]">Arsitektur OOD SmartFoodInventory (Java)</h3>
         </div>
-        <button onclick="closeModal('oodModal')" class="text-slate-400 hover:text-slate-700 text-xl leading-none">&times;</button>
+        <button onclick="closeModal('oodModal')"
+          class="text-slate-400 hover:text-slate-700 text-xl leading-none">&times;</button>
       </div>
       <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
         <div class="p-3.5 rounded-xl bg-[#F9FBF9] border border-[#DCEBD3]">
-          <p class="font-bold text-[#4E7D28] mb-1">1. Inheritance &amp; Abstraction (smartfood.model)</p>
-          <p class="text-[#7F8C8D]">Abstract <strong>FoodProduct</strong> diturunkan menjadi <em>DairyProduct</em>, <em>BakeryProduct</em>, <em>MeatProduct</em>, <em>FrozenProduct</em>, dan <em>DryGoodsProduct</em>, serta berelasi dengan <em>StorageUnit</em> &amp; <em>Supplier</em>.</p>
+          <p class="font-bold text-[#4E7D28] mb-1">1. Encapsulation (smartfood.model)</p>
+          <p class="text-[#7F8C8D]">Atribut sensitif pada <strong>FoodProduct</strong>, <strong>StorageUnit</strong>, dan
+            <strong>Inventory</strong> dibuat <code>private</code> dan hanya diakses/diubah melalui getter &amp; mutator
+            tervalidasi (seperti <em>setBasePrice</em>, <em>setStorageUnit</em>, dan <em>reduceStock</em>).
+          </p>
         </div>
         <div class="p-3.5 rounded-xl bg-[#F9FBF9] border border-[#DCEBD3]">
-          <p class="font-bold text-[#4E7D28] mb-1">2. Strategy Pattern (smartfood.strategy)</p>
-          <p class="text-[#7F8C8D]">Interface <strong>DiscountStrategy</strong> diimplementasikan oleh <em>DynamicDiscountStrategy</em>, <em>AggressiveDiscountStrategy</em>, dan <em>NoDiscountStrategy</em>, ditukar saat runtime.</p>
+          <p class="font-bold text-[#4E7D28] mb-1">2. Inheritance &amp; Abstraction (smartfood.model)</p>
+          <p class="text-[#7F8C8D]">Abstract <strong>FoodProduct</strong> diturunkan menjadi <em>DairyProduct</em>,
+            <em>BakeryProduct</em>, <em>MeatProduct</em>, <em>FrozenProduct</em>, dan <em>DryGoodsProduct</em>, serta
+            berelasi dengan <em>StorageUnit</em> &amp; <em>Supplier</em>.
+          </p>
         </div>
         <div class="p-3.5 rounded-xl bg-[#F9FBF9] border border-[#DCEBD3]">
-          <p class="font-bold text-[#4E7D28] mb-1">3. Services &amp; Facade (smartfood.service)</p>
-          <p class="text-[#7F8C8D]"><strong>InventoryManager</strong> menjadi Facade bagi <strong>SalesService</strong> (FEFO), <strong>PriorityService</strong>, <strong>ReorderAdvisor</strong>, dan <strong>LossCalculator</strong>.</p>
+          <p class="font-bold text-[#4E7D28] mb-1">3. Polymorphism &amp; Strategy (smartfood.strategy)</p>
+          <p class="text-[#7F8C8D]">Method <em>calculateFreshness()</em> di-override tiap subclass <strong>FoodProduct</strong>,
+            sedangkan interface <strong>DiscountStrategy</strong> diimplementasikan oleh <em>DynamicDiscountStrategy</em>,
+            <em>AggressiveDiscountStrategy</em>, dan <em>NoDiscountStrategy</em> secara polimorfik saat runtime.
+          </p>
         </div>
-        <div class="p-3.5 rounded-xl bg-rose-50/60 border border-rose-100">
-          <p class="font-bold text-rose-700 mb-1">4. Exceptions &amp; Web API (smartfood.exception + web)</p>
-          <p class="text-[#7F8C8D]"><strong>InventoryException</strong> membawahi <em>ExpiredProductException</em>, <em>InsufficientStockException</em>, <em>ProductNotFoundException</em>, dan <em>InvalidDataException</em> yang langsung dilayani oleh <strong>SmartFoodWebServer</strong>.</p>
+        <div class="p-3.5 rounded-xl bg-[#F9FBF9] border border-[#DCEBD3]">
+          <p class="font-bold text-[#4E7D28] mb-1">4. Services &amp; Facade (smartfood.service)</p>
+          <p class="text-[#7F8C8D]"><strong>InventoryManager</strong> menjadi Facade bagi <strong>SalesService</strong>
+            (FEFO), <strong>PriorityService</strong>, <strong>ReorderAdvisor</strong>, dan
+            <strong>LossCalculator</strong>.
+          </p>
+        </div>
+        <div class="p-3.5 rounded-xl bg-[#F9FBF9] border border-[#DCEBD3] sm:col-span-2">
+          <p class="font-bold text-[#4E7D28] mb-1">5. Exceptions &amp; Web API (smartfood.exception + web)</p>
+          <p class="text-[#7F8C8D]"><strong>InventoryException</strong> membawahi <em>ExpiredProductException</em>,
+            <em>InsufficientStockException</em>, <em>ProductNotFoundException</em>, dan <em>InvalidDataException</em>
+            yang langsung dilayani oleh <strong>SmartFoodWebServer</strong>.
+          </p>
         </div>
       </div>
     </div>
@@ -1051,14 +1283,14 @@
               ${badge.text}
             </span>
 
-            <!-- Top-right Action Buttons (Edit, Hapus & Kasir) -->
+            <!-- Top-right Action Buttons (Edit & Cart) -->
             <div class="absolute top-2.5 right-2.5 flex items-center gap-0.5">
               <button onclick="openEditModal('${escapeHtml(b.batchCode)}')" title="Ubah Harga / Pindah Unit ${escapeHtml(b.batchCode)}" class="text-[#7F8C8D] hover:text-[#4E7D28] transition p-1">
                 <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                   <path stroke-linecap="round" stroke-linejoin="round" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"/>
                 </svg>
               </button>
-              <button onclick="confirmDeleteBatch('${escapeHtml(b.batchCode)}', '${escapeHtml(b.name)}')" title="Hapus Batch ${escapeHtml(b.batchCode)}" class="text-[#7F8C8D] hover:text-rose-600 transition p-1">
+              <button onclick="deleteProduct('${escapeHtml(b.batchCode)}', '${escapeHtml(b.name)}')" title="Hapus ${escapeHtml(b.name)} (${escapeHtml(b.batchCode)})" class="text-[#7F8C8D] hover:text-[#D9402B] transition p-1">
                 <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                   <path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/>
                 </svg>
@@ -1120,6 +1352,39 @@
       } else {
         alertsBox.className = 'bg-[#F4F9F1] border border-[#DCEBD3] rounded-xl p-3 text-[11px]';
         alertsBox.innerHTML = '<p class="text-[#4E7D28] font-semibold">Semua unit penyimpanan dan batch dalam kondisi aman.</p>';
+      }
+
+      // Overview Right Card: Live StorageUnit Health Grid
+      const units = appState.storageUnits || [];
+      const ovStorageGrid = document.getElementById('ovStorageGrid');
+      if (ovStorageGrid) {
+        if (units.length > 0) {
+          ovStorageGrid.innerHTML = units.map(u => `
+            <div class="flex items-center justify-between gap-2 bg-white/90 border ${u.withinRange ? 'border-[#DCEBD3]' : 'border-rose-200 bg-rose-50/70'} rounded-xl px-3 py-2">
+              <div class="min-w-0">
+                <p class="font-bold text-[#2D3436] truncate">${escapeHtml(u.id)} <span class="font-medium text-[#7F8C8D]">&bull; ${escapeHtml(u.conditionLabel)}</span></p>
+                <p class="text-[10px] text-[#7F8C8D]">Ideal ${u.minTemp}°C s/d ${u.maxTemp}°C</p>
+              </div>
+              <div class="text-right shrink-0">
+                <span class="block font-bold ${u.withinRange ? 'text-[#4E7D28]' : 'text-rose-600'}">${u.currentTemp}°C</span>
+                <span class="text-[9px] font-bold uppercase ${u.withinRange ? 'text-[#66B032]' : 'text-rose-600'}">${u.withinRange ? 'Normal' : 'Abnormal'}</span>
+              </div>
+            </div>
+          `).join('');
+        } else {
+          ovStorageGrid.innerHTML = '<div class="bg-white/80 border border-[#DCEBD3] rounded-xl px-3 py-2 text-[#7F8C8D]">Tidak ada data unit penyimpanan.</div>';
+        }
+      }
+      const ovStrategyPill = document.getElementById('ovStrategyPill');
+      if (ovStrategyPill) {
+        ovStrategyPill.textContent = `Strategy: ${appState.activeStrategy || 'DynamicDiscountStrategy'}`;
+      }
+      const ovUnitHealthPill = document.getElementById('ovUnitHealthPill');
+      if (ovUnitHealthPill) {
+        const normalCount = units.filter(u => u.withinRange).length;
+        const allNormal = units.length > 0 && normalCount === units.length;
+        ovUnitHealthPill.className = `px-2.5 py-0.5 rounded-full border font-semibold ${allNormal ? 'bg-white/90 border-[#DCEBD3] text-[#4E7D28]' : 'bg-amber-50 border-amber-200 text-amber-700'}`;
+        ovUnitHealthPill.textContent = `${normalCount}/${units.length} Unit Normal`;
       }
 
       // Reports Card 1: PriorityService & ReorderAdvisor
@@ -1214,10 +1479,10 @@
       const totalUnits = statusDefs.reduce((s, d) => s + (sc[d.key] || 0), 0);
       document.getElementById('statusChartBar').innerHTML = totalUnits > 0
         ? statusDefs.map(d => {
-            const val = sc[d.key] || 0;
-            const pct = (val / totalUnits) * 100;
-            return pct > 0 ? `<div style="width:${pct.toFixed(1)}%;background:${d.color}" title="${d.label}: ${val} unit"></div>` : '';
-          }).join('')
+          const val = sc[d.key] || 0;
+          const pct = (val / totalUnits) * 100;
+          return pct > 0 ? `<div style="width:${pct.toFixed(1)}%;background:${d.color}" title="${d.label}: ${val} unit"></div>` : '';
+        }).join('')
         : '<div class="w-full bg-slate-200"></div>';
 
       document.getElementById('statusChartLegend').innerHTML = statusDefs.map(d => {
@@ -1240,8 +1505,8 @@
       const max14 = Math.max(1, ...shList.map(x => x.total14Days || 0));
       shBox.innerHTML = shList.length > 0
         ? shList.map(item => {
-            const w = Math.round(((item.total14Days || 0) / max14) * 100);
-            return `
+          const w = Math.round(((item.total14Days || 0) / max14) * 100);
+          return `
               <div class="space-y-0.5">
                 <div class="flex justify-between">
                   <span class="font-medium text-[#2D3436]">${escapeHtml(item.name)} <span class="text-[#7F8C8D]">(${escapeHtml(item.sku)})</span></span>
@@ -1252,7 +1517,7 @@
                 </div>
               </div>
             `;
-          }).join('')
+        }).join('')
         : '<p class="text-[#7F8C8D]">Belum ada riwayat penjualan 14 hari.</p>';
     }
 
@@ -1694,19 +1959,12 @@
       }
     }
 
-    function confirmDeleteBatch(batchCode, name) {
-      openConfirm(
-        'Hapus Batch Produk?',
-        `Batch ${batchCode} (${name}) akan dihapus dari daftar inventaris aktif.`,
-        () => deleteBatch(batchCode)
-      );
-    }
-
-    async function deleteBatch(batchCode) {
+    async function deleteProduct(batchCode, name) {
+      if (!confirm(`Hapus produk "${name}" (${batchCode}) dari inventaris?`)) return;
       try {
-        appState = await apiRequest('/api/batch-delete', 'POST', { batchCode });
+        appState = await apiRequest('/api/products/delete', 'POST', { batchCode });
         renderAll();
-        showToast('Batch Dihapus', `Batch ${batchCode} berhasil dihapus dari inventaris.`, true);
+        showToast('Produk Dihapus', `Batch ${batchCode} (${name}) berhasil dihapus.`, true);
       } catch (err) {
         handleApiError(err);
       }
@@ -1778,4 +2036,5 @@
     loadInitialState();
   </script>
 </body>
+
 </html>
