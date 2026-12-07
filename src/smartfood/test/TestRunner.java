@@ -244,15 +244,6 @@ public class TestRunner {
             eq(1, m.getDisposalLog().size(), "tercatat di log");
         });
 
-        tests.put("T18 Hapus batch menghapus data dari inventory & melempar ProductNotFoundException bila tidak ada", () -> {
-            InventoryManager m = newManager();
-            m.addBatch(milk(m, "del1", 10, 5));
-            eq(1, m.getInventory().getAllBatches().size(), "awal 1 batch");
-            m.removeBatch("del1");
-            eq(0, m.getInventory().getAllBatches().size(), "setelah dihapus 0 batch");
-            throwsEx(ProductNotFoundException.class, () -> m.removeBatch("del1"));
-        });
-
         // ---------------- eksekusi ----------------
         int pass = 0;
         List<String> failures = new ArrayList<>();

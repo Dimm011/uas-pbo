@@ -123,8 +123,8 @@ public class SmartFoodWebServer {
             handleApi(ex, "POST", this::handleAddProduct);
         });
         server.createContext("/api/products/update", ex -> handleApi(ex, "POST", this::handleUpdateProduct));
+        server.createContext("/api/products/delete", ex -> handleApi(ex, "POST", this::handleDeleteProduct));
         server.createContext("/api/batch-update", ex -> handleApi(ex, "POST", this::handleUpdateProduct));
-        server.createContext("/api/batch-delete", ex -> handleApi(ex, "POST", this::handleDeleteBatch));
         server.createContext("/api/restock", ex -> handleApi(ex, "POST", this::handleRestock));
         server.createContext("/api/storage-temp", ex -> handleApi(ex, "POST", this::handleStorageTemp));
         server.createContext("/api/storage-units", ex -> handleApi(ex, "POST", this::handleCreateStorageUnit));
@@ -417,6 +417,17 @@ public class SmartFoodWebServer {
         return buildStateMap();
     }
 
+    private Object handleDeleteProduct(Map<String, Object> body) throws ProductNotFoundException {
+        String batchCode = JsonUtil.getString(body, "batchCode");
+        if (batchCode == null || batchCode.isBlank()) {
+            throw new InvalidDataException("batchCode wajib diisi");
+        }
+        manager.removeBatch(batchCode.trim());
+        repository.deleteBatch(batchCode.trim());
+        syncAppState();
+        return buildStateMap();
+    }
+
     private Object handleUpdateProduct(Map<String, Object> body) throws ProductNotFoundException {
         String batchCode = JsonUtil.getString(body, "batchCode");
         if (batchCode == null || batchCode.isBlank()) {
@@ -434,17 +445,6 @@ public class SmartFoodWebServer {
             product.setStorageUnit(unit);
         }
         repository.updateBatch(product);
-        return buildStateMap();
-    }
-
-    private Object handleDeleteBatch(Map<String, Object> body) throws ProductNotFoundException {
-        String batchCode = JsonUtil.getString(body, "batchCode");
-        if (batchCode == null || batchCode.isBlank()) {
-            throw new InvalidDataException("Kode batch wajib diisi");
-        }
-        String cleanCode = batchCode.trim();
-        manager.removeBatch(cleanCode);
-        repository.deleteBatch(cleanCode);
         return buildStateMap();
     }
 

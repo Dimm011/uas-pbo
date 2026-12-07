@@ -122,8 +122,8 @@ public class MySqlInventoryRepository implements InventoryRepository {
                         base_price DOUBLE NOT NULL,
                         final_price DOUBLE NOT NULL,
                         discount_rate DOUBLE NOT NULL,
-                        INDEX idx_line_batch (batch_code),
-                        CONSTRAINT fk_line_receipt FOREIGN KEY (receipt_no) REFERENCES sale_receipts(receipt_no) ON DELETE CASCADE
+                        CONSTRAINT fk_line_receipt FOREIGN KEY (receipt_no) REFERENCES sale_receipts(receipt_no) ON DELETE CASCADE,
+                        CONSTRAINT fk_line_batch FOREIGN KEY (batch_code) REFERENCES food_batches(batch_code) ON UPDATE CASCADE
                     ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci
                     """);
             st.executeUpdate("""
@@ -384,7 +384,7 @@ public class MySqlInventoryRepository implements InventoryRepository {
             ps.setString(1, batchCode);
             ps.executeUpdate();
         } catch (SQLException e) {
-            throw new IllegalStateException("Gagal menghapus batch dari MySQL: " + e.getMessage(), e);
+            throw new IllegalStateException("Gagal menghapus batch di MySQL: " + e.getMessage(), e);
         }
     }
 

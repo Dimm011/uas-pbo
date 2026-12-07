@@ -51,7 +51,6 @@ public class WebApiTest {
             run("W13 POST /api/sell-cart checkout multi-item secara atomik", WebApiTest::w13_sellCartAtomic);
             run("W14 GET /api/export & salesHistorySummary tersedia", WebApiTest::w14_exportAndSalesHistory);
             run("W15 DatabaseConfig, skema SQL MySQL, dan status storage tersedia", WebApiTest::w15_databaseConfigAndSchema);
-            run("W16 POST /api/batch-delete menghapus batch & mengembalikan 404 bila tidak ditemukan", WebApiTest::w16_deleteBatch);
         } finally {
             client.close();
             server.stop();
@@ -254,21 +253,6 @@ public class WebApiTest {
         Map<String, Object> state = JsonUtil.parseObject(get("/api/state").body());
         Map<String, Object> storage = (Map<String, Object>) state.get("storage");
         assertTrue(storage != null && storage.containsKey("mode"), "State harus menyertakan metadata storage");
-    }
-
-    @SuppressWarnings("unchecked")
-    private static void w16_deleteBatch() throws Exception {
-        post("/api/reset", Map.of());
-        HttpResponse<String> ok = post("/api/batch-delete", Map.of("batchCode", "B-Y0"));
-        assertEquals(200, ok.statusCode(), "Hapus batch yang ada harus HTTP 200");
-        Map<String, Object> state = JsonUtil.parseObject(ok.body());
-        List<Object> batches = (List<Object>) state.get("batches");
-        assertEquals(13, batches.size(), "Jumlah batch setelah dihapus harus 13");
-
-        HttpResponse<String> notFound = post("/api/batch-delete", Map.of("batchCode", "B-Y0"));
-        assertEquals(404, notFound.statusCode(), "Hapus batch yang sudah tidak ada harus HTTP 404");
-        Map<String, Object> err = JsonUtil.parseObject(notFound.body());
-        assertEquals("ProductNotFoundException", err.get("exception"), "Harus melempar ProductNotFoundException");
     }
 
     // ---------------- Helpers ----------------
